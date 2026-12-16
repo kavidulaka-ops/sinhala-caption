@@ -1,7 +1,7 @@
 {
   "name": "Sinhala AI Caption Studio",
   "short_name": "Sinhala Captions",
-  "description": "Online Sinhala AI Caption Generator & Live Subtitle Studio powered by Gemini.",
+  "description": "Online Sinhala AI Caption Generator, Live Subtitle Studio & Video Caption Exporter.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

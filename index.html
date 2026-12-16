@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0284c7" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sinhala Captions" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -17,6 +20,7 @@
     :root {
       --fs-lg: 16px;
       --fs-sm: 13px;
+
       --bg-grad: linear-gradient(145deg, #c7e2ff 0%, #e3f0ff 50%, #cde4ff 100%);
       --card: #ffffff;
       --card-blue: #eef6ff;
@@ -31,8 +35,14 @@
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; user-select: none; }
-    input, textarea, select { user-select: text; }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+    }
 
     body {
       margin: 0;
@@ -44,7 +54,13 @@
       min-height: 100vh;
     }
 
-    .app { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; gap: 16px; }
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
 
     header {
       background: var(--card);
@@ -56,9 +72,26 @@
       flex-direction: column;
     }
 
-    .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25); }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+    }
 
     header h1 {
       margin: 0;
@@ -71,7 +104,12 @@
       border: 1.5px solid var(--blue-stroke);
     }
 
-    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .status-pill {
       font-size: var(--fs-sm);
@@ -83,8 +121,17 @@
       color: var(--blue-deep);
     }
 
-    .status-pill.error { background: var(--danger-soft); border-color: #fda4af; color: var(--danger); }
-    .status-pill.ok { background: #dcfce7; border-color: #86efac; color: #15803d; }
+    .status-pill.error {
+      background: var(--danger-soft);
+      border-color: #fda4af;
+      color: var(--danger);
+    }
+
+    .status-pill.ok {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #15803d;
+    }
 
     .api-drawer {
       max-height: 0;
@@ -94,17 +141,29 @@
     }
 
     .api-drawer.open {
-      max-height: 140px;
+      max-height: 150px;
       opacity: 1;
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1.5px dashed var(--blue-border);
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: start; }
-    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
 
-    .stack { display: flex; flex-direction: column; gap: 18px; }
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
 
     .section-card {
       background: var(--card);
@@ -117,7 +176,14 @@
       box-shadow: 0 10px 28px rgba(2, 132, 199, 0.16);
     }
 
-    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1.5px solid var(--blue-border); }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--blue-border);
+    }
 
     .card-badge-title {
       margin: 0;
@@ -145,7 +211,10 @@
       margin-bottom: 6px;
     }
 
-    input[type="text"], input[type="password"], select, textarea {
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
       width: 100%;
       background: var(--card-blue);
       color: var(--ink);
@@ -155,6 +224,13 @@
       font-family: inherit;
       font-size: var(--fs-sm);
       font-weight: 600;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--blue-vivid);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
     }
 
     input[type="color"] {
@@ -167,8 +243,17 @@
       cursor: pointer;
     }
 
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .grow { flex: 1; min-width: 150px; }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .grow {
+      flex: 1;
+      min-width: 140px;
+    }
 
     button {
       border: none;
@@ -178,16 +263,53 @@
       font-weight: 700;
       font-size: var(--fs-sm);
       cursor: pointer;
-      transition: transform 0.2s var(--ease-spring);
+      transition: transform 0.2s var(--ease-spring), filter 0.2s ease, background 0.2s ease;
     }
 
     button:active:not(:disabled) { transform: scale(0.96); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn-primary { background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #ffffff; }
-    .btn-success { background: linear-gradient(135deg, #059669 0%, #0ea5e9 100%); color: #ffffff; }
-    .btn-soft { background: linear-gradient(135deg, #dbeeff 0%, #c7e5ff 100%); color: var(--blue-deep); border: 1.5px solid var(--blue-stroke); }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1.5px solid #fda4af; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669 0%, #0ea5e9 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-video-export {
+      background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.30);
+    }
+
+    .btn-soft {
+      background: linear-gradient(135deg, #dbeeff 0%, #c7e5ff 100%);
+      color: var(--blue-deep);
+      border: 1.5px solid var(--blue-stroke);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid #fda4af;
+    }
+
+    .btn-toggle-on {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .btn-toggle-off {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+    }
 
     .file-box {
       background: var(--card-blue);
@@ -200,6 +322,7 @@
       word-break: break-all;
     }
 
+    /* Player Stage */
     .player-stage {
       background: linear-gradient(160deg, #071526 0%, #0e2747 100%);
       border-radius: 16px;
@@ -214,15 +337,27 @@
       overflow: hidden;
     }
 
-    .video-wrap { position: relative; width: 100%; display: flex; justify-content: center; align-items: center; }
-    video, audio { width: 100%; max-height: 280px; border-radius: 10px; background: #000; }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    video, audio {
+      width: 100%;
+      max-height: 280px;
+      border-radius: 10px;
+      background: #000;
+    }
 
     .live-overlay {
       position: absolute;
       bottom: 18%;
       left: 50%;
       transform: translateX(-50%);
-      width: 88%;
+      max-width: 90%;
       text-align: center;
       line-height: 1.45;
       padding: 6px 14px;
@@ -246,90 +381,306 @@
       line-height: 1.45;
     }
 
-    .empty-player { color: #bae6fd; font-size: var(--fs-sm); font-weight: 700; text-align: center; padding: 26px 12px; }
+    .empty-player {
+      color: #bae6fd;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      text-align: center;
+      padding: 26px 12px;
+    }
 
-    .knobs-grid {
+    /* Standard Range Sliders (Bars instead of round knobs) */
+    .sliders-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
       background: var(--card-blue);
       border: 1.5px solid var(--blue-border);
       border-radius: 16px;
-      padding: 12px;
+      padding: 14px;
     }
 
-    @media (max-width: 600px) { .knobs-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) {
+      .sliders-grid { grid-template-columns: 1fr; }
+    }
 
-    .knob-card {
+    .slider-card {
       background: #ffffff;
       border: 1.5px solid var(--blue-border);
-      border-radius: 14px;
-      padding: 10px 6px;
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: ns-resize;
-      touch-action: none;
+      gap: 8px;
     }
 
-    .knob-title { font-size: var(--fs-sm); font-weight: 700; color: var(--blue-deep); text-align: center; }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
 
-    .knob-dial {
-      position: relative;
-      width: 62px;
-      height: 62px;
+    .slider-title {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+
+    .slider-val {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--ink);
+      background: #e0f2fe;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid #bae6fd;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: conic-gradient(from 225deg, var(--blue-vivid) var(--deg, 135deg), #dbeafe var(--deg, 135deg) 270deg, transparent 270deg);
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+      cursor: pointer;
+    }
+
+    /* Highlight Box Toggle Bar */
+    .highlight-control-bar {
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .knob-cap {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #ffffff, #e0f2fe);
-      border: 2px solid var(--blue-vivid);
+    /* Alignment Pills */
+    .align-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card-blue);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1.5px solid var(--blue-border);
+    }
+
+    .align-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--blue-deep);
+      font-size: var(--fs-sm);
+    }
+
+    .align-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+    }
+
+    /* Custom Font Box - Distinct Warm Violet/Indigo Theme */
+    .custom-font-box {
+      background: linear-gradient(145deg, #f3e8ff 0%, #ede9fe 55%, #e0e7ff 100%);
+      border: 2px solid #8b5cf6;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.12);
+    }
+
+    .custom-font-box .hl-label {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #ffffff;
+      border: 1px solid #c4b5fd;
+      padding: 4px 12px;
+    }
+
+    .custom-font-box input[type="text"] {
+      background: #ffffff;
+      border: 1.5px solid #c4b5fd;
+    }
+
+    .custom-font-box input[type="text"]:focus {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+    }
+
+    /* Styled Custom File Upload Picker for Font */
+    .font-file-picker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 200px;
+      background: #ffffff;
+      border: 1.5px dashed #8b5cf6;
+      border-radius: 12px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .font-file-picker:hover {
+      background: #faf5ff;
+      border-color: #6d28d9;
+    }
+
+    .font-file-badge {
+      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+      color: #ffffff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(124, 58, 237, 0.25);
+    }
+
+    .font-file-name {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: #4c1d95;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28);
+    }
+
+    /* Tabs */
+    .tab-bar {
       position: relative;
-      transform: rotate(var(--rot, 0deg));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-vivid);
+      border-radius: 999px;
+      padding: 4px;
     }
 
-    .knob-pointer {
+    .tab-indicator {
       position: absolute;
       top: 4px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 4px;
-      height: 11px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
       border-radius: 999px;
-      background: #0284c7;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      transition: transform 0.32s var(--ease-spring);
+      z-index: 0;
     }
 
-    .knob-val { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); background: #e0f2fe; padding: 2px 9px; border-radius: 999px; }
+    .tab-bar[data-active="editor"] .tab-indicator {
+      transform: translateX(100%);
+    }
 
-    .align-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--card-blue); padding: 4px; border-radius: 999px; border: 1.5px solid var(--blue-border); }
-    .align-btn { padding: 6px 10px; border-radius: 999px; background: transparent; color: var(--blue-deep); font-size: var(--fs-sm); }
-    .align-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; }
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      color: var(--blue-deep);
+      padding: 7px 12px;
+      font-size: var(--fs-sm);
+    }
 
-    .custom-font-box { background: var(--card-blue); border: 1.5px solid var(--blue-border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-
-    .tab-bar { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--card-blue); border: 1.5px solid var(--blue-vivid); border-radius: 999px; padding: 4px; }
-    .tab-indicator { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); transition: transform 0.32s var(--ease-spring); z-index: 0; }
-    .tab-bar[data-active="editor"] .tab-indicator { transform: translateX(100%); }
-    .tab-btn { position: relative; z-index: 1; background: transparent; color: var(--blue-deep); padding: 7px 12px; font-size: var(--fs-sm); }
     .tab-btn.active { color: #ffffff; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    textarea.captions-out { min-height: 290px; font-family: 'Noto Sans Sinhala', monospace; font-size: var(--fs-sm); line-height: 1.65; resize: vertical; }
+    textarea.captions-out {
+      min-height: 290px;
+      font-family: 'Noto Sans Sinhala', monospace;
+      font-size: var(--fs-sm);
+      line-height: 1.65;
+      resize: vertical;
+    }
 
-    .cue-list { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: var(--card-blue); border: 1.5px solid var(--blue-border); border-radius: 14px; padding: 10px; }
-    .cue-item { background: #ffffff; border: 1.5px solid var(--blue-border); border-radius: 12px; padding: 9px 12px; cursor: pointer; }
-    .cue-item.active { border-color: var(--blue-vivid); background: #dbeeff; }
-    .cue-meta { font-size: var(--fs-sm); font-weight: 700; color: var(--blue-vivid); margin-bottom: 3px; font-family: monospace; }
-    .cue-text { font-size: var(--fs-sm); font-weight: 600; line-height: 1.45; color: var(--ink); }
+    .cue-list {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .cue-item {
+      background: #ffffff;
+      border: 1.5px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .cue-item.active {
+      border-color: var(--blue-vivid);
+      background: #dbeeff;
+    }
+
+    .cue-meta {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--blue-vivid);
+      margin-bottom: 3px;
+      font-family: monospace;
+    }
+
+    .cue-text {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .export-progress {
+      display: none;
+      background: #f5f3ff;
+      border: 1.5px solid #c4b5fd;
+      color: #5b21b6;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -359,6 +710,7 @@
 
     <div class="grid-2">
       <div class="stack">
+        <!-- CARD 1 -->
         <section class="section-card">
           <div class="card-header"><h2 class="card-badge-title">1. Media & AI Model</h2></div>
           <div>
@@ -380,8 +732,10 @@
           </div>
         </section>
 
+        <!-- CARD 2 -->
         <section class="section-card">
           <div class="card-header"><h2 class="card-badge-title">2. Player & Subtitle Style</h2></div>
+
           <div class="player-stage" id="playerStage">
             <div class="empty-player" id="emptyPlayer">Video හෝ Audio file එකක් තෝරාගත් පසු මෙහි play කර live captions බලන්න පුළුවන්.</div>
             <div class="video-wrap" id="videoContainer" style="display: none;">
@@ -394,38 +748,64 @@
             </div>
           </div>
 
+          <!-- Standard Bar Sliders (No Round Knobs) -->
           <div>
-            <span class="hl-label">Rotary Controls (Drag Up/Down or Scroll Wheel)</span>
-            <div class="knobs-grid">
-              <div class="knob-card" id="knobFontSize" data-min="14" data-max="52" data-step="1" data-value="24" data-unit="px">
-                <span class="knob-title">Font Size</span>
-                <div class="knob-dial"><div class="knob-cap"><span class="knob-pointer"></span></div></div>
-                <span class="knob-val">24px</span>
+            <span class="hl-label">Caption Size, Stroke & Position Bars</span>
+            <div class="sliders-grid">
+              <div class="slider-card">
+                <div class="slider-top">
+                  <span class="slider-title">Font Size</span>
+                  <span class="slider-val" id="fontSizeVal">24px</span>
+                </div>
+                <input type="range" id="fontSizeSlider" min="14" max="54" step="1" value="24" />
               </div>
-              <div class="knob-card" id="knobStrokeSize" data-min="0" data-max="8" data-step="1" data-value="2" data-unit="px">
-                <span class="knob-title">Stroke Size</span>
-                <div class="knob-dial"><div class="knob-cap"><span class="knob-pointer"></span></div></div>
-                <span class="knob-val">2px</span>
+
+              <div class="slider-card">
+                <div class="slider-top">
+                  <span class="slider-title">Stroke Size</span>
+                  <span class="slider-val" id="strokeSizeVal">2px</span>
+                </div>
+                <input type="range" id="strokeSizeSlider" min="0" max="8" step="1" value="2" />
               </div>
-              <div class="knob-card" id="knobBgOpacity" data-min="0" data-max="100" data-step="5" data-value="65" data-unit="%">
-                <span class="knob-title">Highlight Opacity</span>
-                <div class="knob-dial"><div class="knob-cap"><span class="knob-pointer"></span></div></div>
-                <span class="knob-val">65%</span>
+
+              <div class="slider-card">
+                <div class="slider-top">
+                  <span class="slider-title">Vertical Position (Y)</span>
+                  <span class="slider-val" id="posYVal">18%</span>
+                </div>
+                <input type="range" id="posYSlider" min="5" max="85" step="1" value="18" />
               </div>
-              <div class="knob-card" id="knobPosY" data-min="5" data-max="85" data-step="2" data-value="18" data-unit="%">
-                <span class="knob-title">Vertical Pos</span>
-                <div class="knob-dial"><div class="knob-cap"><span class="knob-pointer"></span></div></div>
-                <span class="knob-val">18%</span>
+
+              <div class="slider-card">
+                <div class="slider-top">
+                  <span class="slider-title">Horizontal Position (X)</span>
+                  <span class="slider-val" id="posXVal">50%</span>
+                </div>
+                <input type="range" id="posXSlider" min="10" max="90" step="1" value="50" />
               </div>
             </div>
           </div>
 
+          <!-- Highlight Area Toggle + Opacity Slider -->
+          <div class="highlight-control-bar">
+            <div class="row" style="gap: 10px;">
+              <span class="slider-title">Highlight Box Area:</span>
+              <button type="button" class="btn-toggle-on" id="toggleHighlightBtn">ON (ඇත)</button>
+            </div>
+            <div class="row grow" style="min-width: 180px;">
+              <span class="slider-title">Opacity:</span>
+              <input type="range" id="bgOpacitySlider" min="5" max="100" step="5" value="65" style="flex: 1;" />
+              <span class="slider-val" id="bgOpacityVal">65%</span>
+            </div>
+          </div>
+
+          <!-- Colors & Text Align -->
           <div class="row">
-            <div class="grow" style="min-width: 95px;"><span class="hl-label">Text Color</span><input type="color" id="textColorInput" value="#ffffff" /></div>
-            <div class="grow" style="min-width: 95px;"><span class="hl-label">Stroke Color</span><input type="color" id="strokeColorInput" value="#000000" /></div>
-            <div class="grow" style="min-width: 95px;"><span class="hl-label">Highlight Box</span><input type="color" id="bgColorInput" value="#0284c7" /></div>
+            <div class="grow" style="min-width: 90px;"><span class="hl-label">Text Color</span><input type="color" id="textColorInput" value="#ffffff" /></div>
+            <div class="grow" style="min-width: 90px;"><span class="hl-label">Stroke Color</span><input type="color" id="strokeColorInput" value="#000000" /></div>
+            <div class="grow" style="min-width: 90px;"><span class="hl-label">Highlight Color</span><input type="color" id="bgColorInput" value="#0284c7" /></div>
             <div class="grow" style="min-width: 155px;">
-              <span class="hl-label">Text Position</span>
+              <span class="hl-label">Text Align</span>
               <div class="align-group" id="alignGroup">
                 <button type="button" class="align-btn" data-align="left">Left</button>
                 <button type="button" class="align-btn active" data-align="center">Center</button>
@@ -434,6 +814,7 @@
             </div>
           </div>
 
+          <!-- Sinhala Font Style -->
           <div>
             <span class="hl-label">Sinhala Font Style</span>
             <select id="fontSelect">
@@ -450,20 +831,26 @@
             </select>
           </div>
 
+          <!-- Add Custom Font Style (Distinct Purple Theme + Styled File Button) -->
           <div class="custom-font-box">
-            <span class="hl-label" style="margin-bottom: 0;">+ Add Custom Font Style (Name or .ttf/.otf/.woff2 File)</span>
+            <span class="hl-label" style="margin-bottom: 0;">✨ + Add Custom Font Style (Name or .ttf / .otf / .woff2)</span>
             <div class="row">
               <input type="text" id="customFontNameInput" class="grow" placeholder="Style නම (උදා: My Style)" />
               <input type="text" id="customFontFamilyInput" class="grow" placeholder="Font Family (උදා: Iskoola Pota)" />
             </div>
             <div class="row">
-              <input type="file" id="customFontFileInput" accept=".ttf,.otf,.woff,.woff2" class="grow" />
-              <button type="button" class="btn-soft" id="addCustomFontBtn">Add Font</button>
+              <input type="file" id="customFontFileInput" accept=".ttf,.otf,.woff,.woff2" style="display: none;" />
+              <div class="font-file-picker" id="pickFontFileBox">
+                <span class="font-file-badge">📂 Font File තෝරන්න</span>
+                <span class="font-file-name" id="selectedFontFileName">No file chosen (.ttf/.otf)</span>
+              </div>
+              <button type="button" class="btn-purple" id="addCustomFontBtn">+ Add Font</button>
             </div>
           </div>
         </section>
       </div>
 
+      <!-- CARD 3 -->
       <section class="section-card">
         <div class="card-header"><h2 class="card-badge-title">3. Timestamps & Export</h2></div>
         <div class="tab-bar" id="captionTabBar" data-active="cues" role="tablist">
@@ -479,9 +866,13 @@
           <span class="hl-label">Editable SRT Captions</span>
           <textarea class="captions-out" id="captionsOutput" placeholder="1&#10;00:00:01,000 --> 00:00:04,500&#10;ආයුබෝවන්!"></textarea>
         </div>
+
+        <div class="export-progress" id="videoExportProgress"></div>
+
         <div class="row">
           <button type="button" class="btn-success" id="exportSrtBtn">Export .SRT</button>
           <button type="button" class="btn-primary" id="exportVttBtn">Export .VTT</button>
+          <button type="button" class="btn-video-export" id="exportBurnedVideoBtn">🎬 Export Video with Captions</button>
         </div>
       </section>
     </div>
@@ -501,9 +892,9 @@
     let manualPreviewText = '';
     let customFontCounter = 0;
     let textAlign = 'center';
+    let highlightEnabled = true;
     let deferredInstallPrompt = null;
-
-    const knobValues = { fontSize: 24, strokeSize: 2, bgOpacity: 65, posY: 18 };
+    let isExportingVideo = false;
 
     const statusText = document.getElementById('statusText');
     const installPwaBtn = document.getElementById('installPwaBtn');
@@ -532,6 +923,19 @@
     const audioPlayer = document.getElementById('audioPlayer');
     const audioOverlay = document.getElementById('audioOverlay');
 
+    // Bar Sliders & Highlight Toggle
+    const fontSizeSlider = document.getElementById('fontSizeSlider');
+    const fontSizeVal = document.getElementById('fontSizeVal');
+    const strokeSizeSlider = document.getElementById('strokeSizeSlider');
+    const strokeSizeVal = document.getElementById('strokeSizeVal');
+    const posYSlider = document.getElementById('posYSlider');
+    const posYVal = document.getElementById('posYVal');
+    const posXSlider = document.getElementById('posXSlider');
+    const posXVal = document.getElementById('posXVal');
+    const toggleHighlightBtn = document.getElementById('toggleHighlightBtn');
+    const bgOpacitySlider = document.getElementById('bgOpacitySlider');
+    const bgOpacityVal = document.getElementById('bgOpacityVal');
+
     const textColorInput = document.getElementById('textColorInput');
     const strokeColorInput = document.getElementById('strokeColorInput');
     const bgColorInput = document.getElementById('bgColorInput');
@@ -542,12 +946,16 @@
     const customFontNameInput = document.getElementById('customFontNameInput');
     const customFontFamilyInput = document.getElementById('customFontFamilyInput');
     const customFontFileInput = document.getElementById('customFontFileInput');
+    const pickFontFileBox = document.getElementById('pickFontFileBox');
+    const selectedFontFileName = document.getElementById('selectedFontFileName');
     const addCustomFontBtn = document.getElementById('addCustomFontBtn');
 
     const cueList = document.getElementById('cueList');
     const captionsOutput = document.getElementById('captionsOutput');
     const exportSrtBtn = document.getElementById('exportSrtBtn');
     const exportVttBtn = document.getElementById('exportVttBtn');
+    const exportBurnedVideoBtn = document.getElementById('exportBurnedVideoBtn');
+    const videoExportProgress = document.getElementById('videoExportProgress');
 
     function toBr(str) {
       return String(str || '').split(CR + NL).join(NL).split(NL).join('<br>');
@@ -582,62 +990,34 @@
       apiDrawer.classList.toggle('open');
     });
 
-    function setupRotaryKnob(el, key) {
-      if (!el) return;
-      const min = Number(el.dataset.min);
-      const max = Number(el.dataset.max);
-      const step = Number(el.dataset.step) || 1;
-      const unit = el.dataset.unit || '';
-      const dial = el.querySelector('.knob-dial');
-      const cap = el.querySelector('.knob-cap');
-      const valLabel = el.querySelector('.knob-val');
-
-      function updateVisual(val) {
-        const clamped = Math.min(max, Math.max(min, val));
-        knobValues[key] = clamped;
-        const pct = (clamped - min) / (max - min);
-        const deg = Math.round(pct * 270);
-        const rot = Math.round(pct * 270 - 135);
-        dial.style.setProperty('--deg', deg + 'deg');
-        cap.style.setProperty('--rot', rot + 'deg');
-        valLabel.textContent = clamped + unit;
-        refreshOverlayDisplay();
-      }
-
-      updateVisual(Number(el.dataset.value));
-
-      let startY = 0;
-      let startVal = knobValues[key];
-
-      function onPointerMove(e) {
-        const deltaY = startY - e.clientY;
-        const raw = startVal + (deltaY / 110) * (max - min);
-        updateVisual(Math.round(raw / step) * step);
-      }
-
-      function onPointerUp() {
-        window.removeEventListener('pointermove', onPointerMove);
-        window.removeEventListener('pointerup', onPointerUp);
-      }
-
-      el.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        startY = e.clientY;
-        startVal = knobValues[key];
-        window.addEventListener('pointermove', onPointerMove);
-        window.addEventListener('pointerup', onPointerUp);
-      });
-
-      el.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        updateVisual(knobValues[key] + (e.deltaY < 0 ? 1 : -1) * step);
-      }, { passive: false });
+    // Standard Slider Listeners
+    function updateSliderLabels() {
+      fontSizeVal.textContent = fontSizeSlider.value + 'px';
+      strokeSizeVal.textContent = strokeSizeSlider.value + 'px';
+      posYVal.textContent = posYSlider.value + '%';
+      posXVal.textContent = posXSlider.value + '%';
+      bgOpacityVal.textContent = bgOpacitySlider.value + '%';
+      refreshOverlayDisplay();
     }
 
-    setupRotaryKnob(document.getElementById('knobFontSize'), 'fontSize');
-    setupRotaryKnob(document.getElementById('knobStrokeSize'), 'strokeSize');
-    setupRotaryKnob(document.getElementById('knobBgOpacity'), 'bgOpacity');
-    setupRotaryKnob(document.getElementById('knobPosY'), 'posY');
+    [fontSizeSlider, strokeSizeSlider, posYSlider, posXSlider, bgOpacitySlider].forEach((slider) => {
+      slider.addEventListener('input', updateSliderLabels);
+    });
+
+    // Highlight Area Toggle Button
+    toggleHighlightBtn.addEventListener('click', () => {
+      highlightEnabled = !highlightEnabled;
+      if (highlightEnabled) {
+        toggleHighlightBtn.textContent = 'ON (ඇත)';
+        toggleHighlightBtn.className = 'btn-toggle-on';
+        bgOpacitySlider.disabled = false;
+      } else {
+        toggleHighlightBtn.textContent = 'OFF (ඉවත් කළා)';
+        toggleHighlightBtn.className = 'btn-toggle-off';
+        bgOpacitySlider.disabled = true;
+      }
+      refreshOverlayDisplay();
+    });
 
     alignGroup.querySelectorAll('.align-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -659,6 +1039,16 @@
 
     tabCuesBtn.addEventListener('click', () => switchTab('cues'));
     tabEditorBtn.addEventListener('click', () => switchTab('editor'));
+
+    // Styled Font File Button Trigger
+    pickFontFileBox.addEventListener('click', () => {
+      customFontFileInput.click();
+    });
+
+    customFontFileInput.addEventListener('change', () => {
+      const file = customFontFileInput.files?.[0];
+      selectedFontFileName.textContent = file ? file.name : 'No file chosen (.ttf/.otf)';
+    });
 
     function appendFontOption(label, cssFontFamily) {
       const option = document.createElement('option');
@@ -683,6 +1073,7 @@
         appendFontOption(displayLabel + ' (File)', "'" + generatedFamily + "', 'Noto Sans Sinhala', sans-serif");
         customFontNameInput.value = '';
         customFontFileInput.value = '';
+        selectedFontFileName.textContent = 'No file chosen (.ttf/.otf)';
         setStatus('"' + displayLabel + '" font එකතු කරන ලදී!', 'ok');
         return;
       }
@@ -709,9 +1100,11 @@
     }
 
     function applyStyleToEl(el, text, isVideoOverlay) {
-      const size = knobValues.fontSize;
-      const stroke = knobValues.strokeSize;
-      const opacity = knobValues.bgOpacity / 100;
+      const size = Number(fontSizeSlider.value);
+      const stroke = Number(strokeSizeSlider.value);
+      const opacity = Number(bgOpacitySlider.value) / 100;
+      const posY = Number(posYSlider.value);
+      const posX = Number(posXSlider.value);
       const strokeColor = strokeColorInput.value;
       const bgColor = bgColorInput.value;
 
@@ -721,20 +1114,29 @@
       el.style.textAlign = textAlign;
 
       if (isVideoOverlay) {
-        el.style.bottom = knobValues.posY + '%';
+        el.style.bottom = posY + '%';
+        el.style.left = posX + '%';
+        el.style.transform = 'translateX(-' + posX + '%)';
       } else {
         el.style.justifyContent = textAlign === 'left' ? 'flex-start' : textAlign === 'right' ? 'flex-end' : 'center';
       }
 
       if (!text) {
         el.style.backgroundColor = 'transparent';
+        el.style.padding = '0';
         el.style.textShadow = 'none';
         el.style.webkitTextStroke = '0px transparent';
         el.innerHTML = '';
         return;
       }
 
-      el.style.backgroundColor = hexToRgba(bgColor, opacity);
+      if (highlightEnabled) {
+        el.style.backgroundColor = hexToRgba(bgColor, opacity);
+        el.style.padding = '6px 14px';
+      } else {
+        el.style.backgroundColor = 'transparent';
+        el.style.padding = '2px 6px';
+      }
 
       if (stroke > 0) {
         el.style.webkitTextStroke = Math.min(stroke, 3) + 'px ' + strokeColor;
@@ -764,11 +1166,15 @@
       applyStyleToEl(audioOverlay, displayText, false);
     }
 
+    function isSelectedVideo() {
+      if (!selectedFile) return false;
+      const lower = selectedFile.name.toLowerCase();
+      return VIDEO_EXTS.some((ext) => lower.endsWith(ext)) || (selectedFile.type || '').startsWith('video/');
+    }
+
     function getActivePlayer() {
       if (!selectedFile) return null;
-      const lower = selectedFile.name.toLowerCase();
-      const isVideo = VIDEO_EXTS.some((ext) => lower.endsWith(ext)) || (selectedFile.type || '').startsWith('video/');
-      return isVideo ? videoPlayer : audioPlayer;
+      return isSelectedVideo() ? videoPlayer : audioPlayer;
     }
 
     function loadMediaIntoPlayer(fileObj) {
@@ -819,6 +1225,12 @@
       return cues;
     }
 
+    function findCueAtTime(t) {
+      return parsedCues.find(
+        (c) => c.startSec !== null && c.endSec !== null && t >= c.startSec && t <= c.endSec
+      ) || null;
+    }
+
     function syncCueWithTime(currentTime) {
       if (!parsedCues.length) return;
       const foundIndex = parsedCues.findIndex(
@@ -828,11 +1240,11 @@
         activeCueIndex = foundIndex;
         manualPreviewText = '';
         refreshOverlayDisplay();
-        renderCueList();
+        if (!isExportingVideo) renderCueList();
       } else if (foundIndex === -1 && activeCueIndex !== -1 && !manualPreviewText) {
         activeCueIndex = -1;
         refreshOverlayDisplay();
-        renderCueList();
+        if (!isExportingVideo) renderCueList();
       }
     }
 
@@ -1028,8 +1440,7 @@
       }
     });
 
-    function downloadTextFile(filename, content, mime) {
-      const blob = new Blob([content], { type: mime });
+    function downloadBlob(filename, blob) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1037,7 +1448,11 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function downloadTextFile(filename, content, mime) {
+      downloadBlob(filename, new Blob([content], { type: mime }));
     }
 
     exportSrtBtn.addEventListener('click', () => {
@@ -1059,6 +1474,217 @@
       const vttContent = 'WEBVTT' + NL + NL + raw.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
       downloadTextFile('captions.vtt', vttContent, 'text/vtt;charset=utf-8');
       setStatus('VTT file එක download වුණා!', 'ok');
+    });
+
+    // Burn-in Captions to Video Export (Canvas + MediaRecorder)
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const paragraphs = String(text || '').split(NL);
+      const out = [];
+      for (const para of paragraphs) {
+        const words = para.split(/\s+/).filter(Boolean);
+        if (!words.length) continue;
+        let line = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = line + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            line = test;
+          } else {
+            out.push(line);
+            line = words[i];
+          }
+        }
+        out.push(line);
+      }
+      return out;
+    }
+
+    exportBurnedVideoBtn.addEventListener('click', async () => {
+      if (isExportingVideo) return;
+      if (!selectedFile || !isSelectedVideo()) {
+        setStatus('මුලින්ම Video file එකක් තෝරන්න', 'error');
+        return;
+      }
+      parsedCues = parseSrtBlocks(captionsOutput.value);
+      if (!parsedCues.length) {
+        setStatus('Video එකට දාන්න captions නැහැ', 'error');
+        return;
+      }
+      if (typeof MediaRecorder === 'undefined') {
+        setStatus('මෙම browser එක Video export සඳහා සහාය නොදක්වයි', 'error');
+        return;
+      }
+
+      isExportingVideo = true;
+      exportBurnedVideoBtn.disabled = true;
+      generateBtn.disabled = true;
+      videoExportProgress.style.display = 'block';
+      videoExportProgress.textContent = '🎬 Video render වෙමින් පවතී... කරුණාකර රැඳී සිටින්න (0%)';
+      setStatus('Caption සහිත Video export කරමින්...', '');
+
+      const tempVideo = document.createElement('video');
+      tempVideo.src = selectedObjectUrl;
+      tempVideo.muted = false;
+      tempVideo.playsInline = true;
+      tempVideo.crossOrigin = 'anonymous';
+
+      await new Promise((resolve, reject) => {
+        tempVideo.onloadedmetadata = resolve;
+        tempVideo.onerror = () => reject(new Error('Video load කිරීමට නොහැකි විය.'));
+      });
+
+      const vw = tempVideo.videoWidth || 1280;
+      const vh = tempVideo.videoHeight || 720;
+      const canvas = document.createElement('canvas');
+      canvas.width = vw;
+      canvas.height = vh;
+      const ctx = canvas.getContext('2d');
+
+      const previewBoxWidth = Math.max(280, videoPlayer.clientWidth || 640);
+      const scaleRatio = vw / previewBoxWidth;
+
+      const canvasStream = canvas.captureStream(30);
+      let combinedStream = canvasStream;
+      let audioCtx = null;
+
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const srcNode = audioCtx.createMediaElementSource(tempVideo);
+        const destNode = audioCtx.createMediaStreamDestination();
+        srcNode.connect(destNode);
+        destNode.stream.getAudioTracks().forEach((track) => combinedStream.addTrack(track));
+      } catch (e) {
+        // Fallback if audio capture unavailable
+      }
+
+      const mimeCandidates = [
+        'video/mp4;codecs=avc1,mp4a.40.2',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm'
+      ];
+      const chosenMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+      const recorder = chosenMime
+        ? new MediaRecorder(combinedStream, { mimeType: chosenMime, videoBitsPerSecond: 4500000 })
+        : new MediaRecorder(combinedStream);
+
+      const chunks = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      const recordingDone = new Promise((resolve) => {
+        recorder.onstop = resolve;
+      });
+
+      recorder.start(250);
+      tempVideo.currentTime = 0;
+      await tempVideo.play();
+
+      function renderFrame() {
+        ctx.drawImage(tempVideo, 0, 0, vw, vh);
+
+        const cue = findCueAtTime(tempVideo.currentTime);
+        if (cue && cue.text) {
+          const fontSizePx = Math.round(Number(fontSizeSlider.value) * scaleRatio);
+          const strokePx = Math.round(Number(strokeSizeSlider.value) * scaleRatio);
+          const posY = Number(posYSlider.value);
+          const posX = Number(posXSlider.value);
+          const opacity = Number(bgOpacitySlider.value) / 100;
+
+          ctx.font = '700 ' + fontSizePx + 'px ' + fontSelect.value;
+          ctx.textBaseline = 'top';
+          const maxTextW = vw * 0.86;
+          const lines = wrapCanvasLines(ctx, cue.text, maxTextW);
+
+          if (lines.length) {
+            const lineHeight = Math.round(fontSizePx * 1.38);
+            const padX = Math.round(fontSizePx * 0.55);
+            const padY = Math.round(fontSizePx * 0.30);
+
+            let maxLineW = 0;
+            for (const l of lines) {
+              const w = ctx.measureText(l).width;
+              if (w > maxLineW) maxLineW = w;
+            }
+
+            const boxW = maxLineW + padX * 2;
+            const boxH = lines.length * lineHeight + padY * 2;
+
+            const anchorX = (posX / 100) * vw;
+            const boxX = Math.max(12, Math.min(vw - boxW - 12, anchorX - (posX / 100) * boxW));
+            const bottomMargin = (posY / 100) * vh;
+            const boxY = Math.max(12, vh - bottomMargin - boxH);
+
+            if (highlightEnabled) {
+              ctx.fillStyle = hexToRgba(bgColorInput.value, opacity);
+              drawRoundRect(ctx, boxX, boxY, boxW, boxH, Math.round(fontSizePx * 0.4));
+              ctx.fill();
+            }
+
+            lines.forEach((lineText, idx) => {
+              const lineW = ctx.measureText(lineText).width;
+              let drawX = boxX + (boxW - lineW) / 2;
+              if (textAlign === 'left') drawX = boxX + padX;
+              if (textAlign === 'right') drawX = boxX + boxW - padX - lineW;
+              const drawY = boxY + padY + idx * lineHeight;
+
+              if (strokePx > 0) {
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = strokePx * 2;
+                ctx.strokeStyle = strokeColorInput.value;
+                ctx.strokeText(lineText, drawX, drawY);
+              }
+              ctx.fillStyle = textColorInput.value;
+              ctx.fillText(lineText, drawX, drawY);
+            });
+          }
+        }
+
+        if (tempVideo.duration) {
+          const pct = Math.min(100, Math.round((tempVideo.currentTime / tempVideo.duration) * 100));
+          videoExportProgress.textContent = '🎬 Video render වෙමින් පවතී... (' + pct + '%)';
+        }
+
+        if (!tempVideo.paused && !tempVideo.ended) {
+          requestAnimationFrame(renderFrame);
+        }
+      }
+
+      requestAnimationFrame(renderFrame);
+
+      await new Promise((resolve) => {
+        tempVideo.onended = resolve;
+      });
+
+      recorder.stop();
+      await recordingDone;
+      if (audioCtx) {
+        try { await audioCtx.close(); } catch (e) {}
+      }
+
+      const outType = recorder.mimeType || chosenMime || 'video/webm';
+      const ext = outType.includes('mp4') ? 'mp4' : 'webm';
+      const baseName = selectedFile.name.replace(/\.[^.]+$/, '');
+      const outBlob = new Blob(chunks, { type: outType });
+
+      downloadBlob(baseName + '-captioned.' + ext, outBlob);
+      videoExportProgress.textContent = '✅ Caption සහිත Video file එක (' + baseName + '-captioned.' + ext + ') download වුණා!';
+      setStatus('Caption සහිත Video export සාර්ථකයි!', 'ok');
+      isExportingVideo = false;
+      exportBurnedVideoBtn.disabled = false;
+      generateBtn.disabled = false;
     });
   </script>
 </body>
