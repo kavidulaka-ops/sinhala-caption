@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sinhala-caption-studio-pwa-v4';
+const CACHE_NAME = 'sinhala-caption-studio-pwa-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -30,14 +30,14 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
+    caches.match(event.request).then((cached) => {
+      return cached || fetch(event.request).then((response) => {
         if (response && response.status === 200) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return response;
-      })
-      .catch(() => caches.match(event.request))
+      });
+    })
   );
 });
