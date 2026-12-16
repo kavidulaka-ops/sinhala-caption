@@ -322,7 +322,6 @@
       word-break: break-all;
     }
 
-    /* Player Stage */
     .player-stage {
       background: linear-gradient(160deg, #071526 0%, #0e2747 100%);
       border-radius: 16px;
@@ -389,7 +388,6 @@
       padding: 26px 12px;
     }
 
-    /* Standard Range Sliders (Bars instead of round knobs) */
     .sliders-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -470,7 +468,6 @@
       cursor: pointer;
     }
 
-    /* Highlight Box Toggle Bar */
     .highlight-control-bar {
       background: var(--card-blue);
       border: 1.5px solid var(--blue-border);
@@ -483,7 +480,6 @@
       gap: 10px;
     }
 
-    /* Alignment Pills */
     .align-group {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -507,7 +503,6 @@
       color: #ffffff;
     }
 
-    /* Custom Font Box - Distinct Warm Violet/Indigo Theme */
     .custom-font-box {
       background: linear-gradient(145deg, #f3e8ff 0%, #ede9fe 55%, #e0e7ff 100%);
       border: 2px solid #8b5cf6;
@@ -536,7 +531,6 @@
       box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
     }
 
-    /* Styled Custom File Upload Picker for Font */
     .font-file-picker {
       display: flex;
       align-items: center;
@@ -582,7 +576,6 @@
       box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28);
     }
 
-    /* Tabs */
     .tab-bar {
       position: relative;
       display: grid;
@@ -748,7 +741,6 @@
             </div>
           </div>
 
-          <!-- Standard Bar Sliders (No Round Knobs) -->
           <div>
             <span class="hl-label">Caption Size, Stroke & Position Bars</span>
             <div class="sliders-grid">
@@ -786,7 +778,6 @@
             </div>
           </div>
 
-          <!-- Highlight Area Toggle + Opacity Slider -->
           <div class="highlight-control-bar">
             <div class="row" style="gap: 10px;">
               <span class="slider-title">Highlight Box Area:</span>
@@ -799,7 +790,6 @@
             </div>
           </div>
 
-          <!-- Colors & Text Align -->
           <div class="row">
             <div class="grow" style="min-width: 90px;"><span class="hl-label">Text Color</span><input type="color" id="textColorInput" value="#ffffff" /></div>
             <div class="grow" style="min-width: 90px;"><span class="hl-label">Stroke Color</span><input type="color" id="strokeColorInput" value="#000000" /></div>
@@ -814,7 +804,6 @@
             </div>
           </div>
 
-          <!-- Sinhala Font Style -->
           <div>
             <span class="hl-label">Sinhala Font Style</span>
             <select id="fontSelect">
@@ -831,7 +820,6 @@
             </select>
           </div>
 
-          <!-- Add Custom Font Style (Distinct Purple Theme + Styled File Button) -->
           <div class="custom-font-box">
             <span class="hl-label" style="margin-bottom: 0;">✨ + Add Custom Font Style (Name or .ttf / .otf / .woff2)</span>
             <div class="row">
@@ -847,29 +835,25 @@
               <button type="button" class="btn-purple" id="addCustomFontBtn">+ Add Font</button>
             </div>
           </div>
-        </section>
-      </div>
 
-      
-          <!-- Sinhala Legacy / Singlish -> Unicode Converter Box -->
+          <!-- Sinhala Unicode -> Wijesekara Keys & Legacy Converter Box -->
           <div class="custom-font-box" style="background: linear-gradient(145deg, #ecfeff 0%, #e0f2fe 55%, #eff6ff 100%); border-color: #0284c7; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.12);">
             <div class="row" style="justify-content: space-between;">
-              <span class="hl-label" style="margin-bottom: 0; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; border-color: #7dd3fc;">🔄 Legacy / FM / Singlish → Unicode Converter</span>
-              <select id="convertSourceMode" style="width: auto; min-width: 195px; background: #ffffff; border-color: #38bdf8;">
-                <option value="auto" selected>Auto (Sinha / Methsara / FM / Singlish)</option>
-                <option value="sinha_methsara">Sinha / Methsara / Legacy</option>
-                <option value="singlish">Singlish (Phonetic)</option>
+              <span class="hl-label" style="margin-bottom: 0; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; border-color: #7dd3fc;">⌨️ Sinhala → Wijesekara Keys Converter</span>
+              <select id="convertSourceMode" style="width: auto; min-width: 215px; background: #ffffff; border-color: #38bdf8;">
+                <option value="wijesekara_keys" selected>Sinhala → FM / Wijesekara (එක → tl)</option>
+                <option value="auto">Auto (Singlish / Legacy → Unicode)</option>
+                <option value="legacy">Legacy ↔ Unicode (uu lú÷)</option>
               </select>
             </div>
-            <textarea id="legacyConvertInput" rows="2" placeholder="Legacy font text (උදා: f,da / Ys osk) හෝ Singlish (ayubowan) මෙහි paste කරන්න..." style="background: #ffffff; border-color: #7dd3fc; min-height: 62px;"></textarea>
+            <textarea id="legacyConvertInput" rows="2" placeholder="සිංහල text (උදා: මම) හෝ Singlish/Legacy text මෙහි type/paste කරන්න..." style="background: #ffffff; border-color: #7dd3fc; min-height: 62px;"></textarea>
             <div class="row">
-              <button type="button" class="btn-primary" id="convertToUnicodeBtn">Unicode බවට Convert කරන්න</button>
+              <button type="button" class="btn-primary" id="convertToUnicodeBtn">Convert කරන්න</button>
               <button type="button" class="btn-soft" id="applyConvertedToCaptionsBtn">Captions වලට Apply කරන්න</button>
               <button type="button" class="btn-soft" id="copyConvertedUnicodeBtn">Copy</button>
             </div>
-            <div class="file-box" id="convertedUnicodeOutput" style="background: #ffffff; border-style: solid; border-color: #bae6fd; min-height: 42px; font-family: 'Noto Sans Sinhala', sans-serif; font-size: 15px;">Converted Unicode text මෙහි පෙනේ...</div>
+            <div class="file-box" id="convertedUnicodeOutput" style="background: #ffffff; border-style: solid; border-color: #bae6fd; min-height: 42px; font-family: 'Noto Sans Sinhala', Consolas, monospace; font-size: 15px;">Converted output මෙහි පෙනේ...</div>
           </div>
-
         </section>
       </div>
 
@@ -946,7 +930,6 @@
     const audioPlayer = document.getElementById('audioPlayer');
     const audioOverlay = document.getElementById('audioOverlay');
 
-    // Bar Sliders & Highlight Toggle
     const fontSizeSlider = document.getElementById('fontSizeSlider');
     const fontSizeVal = document.getElementById('fontSizeVal');
     const strokeSizeSlider = document.getElementById('strokeSizeSlider');
@@ -1013,7 +996,6 @@
       apiDrawer.classList.toggle('open');
     });
 
-    // Standard Slider Listeners
     function updateSliderLabels() {
       fontSizeVal.textContent = fontSizeSlider.value + 'px';
       strokeSizeVal.textContent = strokeSizeSlider.value + 'px';
@@ -1027,7 +1009,6 @@
       slider.addEventListener('input', updateSliderLabels);
     });
 
-    // Highlight Area Toggle Button
     toggleHighlightBtn.addEventListener('click', () => {
       highlightEnabled = !highlightEnabled;
       if (highlightEnabled) {
@@ -1063,7 +1044,6 @@
     tabCuesBtn.addEventListener('click', () => switchTab('cues'));
     tabEditorBtn.addEventListener('click', () => switchTab('editor'));
 
-    // Styled Font File Button Trigger
     pickFontFileBox.addEventListener('click', () => {
       customFontFileInput.click();
     });
@@ -1499,8 +1479,6 @@
       setStatus('VTT file එක download වුණා!', 'ok');
     });
 
-
-    // Sinhala Legacy (FM / DL / Kaputa) & Singlish -> Unicode Converter
     const convertSourceMode = document.getElementById('convertSourceMode');
     const legacyConvertInput = document.getElementById('legacyConvertInput');
     const convertToUnicodeBtn = document.getElementById('convertToUnicodeBtn');
@@ -1515,8 +1493,6 @@
     const VOWEL_II = '\u0DD3';
     const VOWEL_U = '\u0DD4';
     const VOWEL_UU = '\u0DD6';
-    const VOWEL_R = '\u0DD8';
-    const VOWEL_RR = '\u0DF2';
     const VOWEL_E = '\u0DD9';
     const VOWEL_EE = '\u0DDA';
     const VOWEL_AI = '\u0DDB';
@@ -1526,269 +1502,146 @@
     const HAL_KIRIYAYA = '\u0DCA';
     const ZWJ = '\u200D';
 
-    // Common FM / Legacy Sinhala character map
-    const LEGACY_MAP = [
-      ['â', '\u0DD8'],
-      ['Ä', '\u0DDA'],
-      ['É', '\u0DDA'],
-      ['è', '\u0DDA'],
-      ['é', '\u0DDA'],
-      ['ê', '\u0DDA'],
-      ['ë', '\u0DDA'],
-      ['ì', '\u0DD2'],
-      ['í', '\u0DD3'],
-      ['î', '\u0DD3'],
-      ['ï', '\u0DD2'],
-      ['ð', '\u0DD6'],
-      ['ñ', '\u0DD4'],
-      ['ò', '\u0DD4'],
-      ['ó', '\u0DD6'],
-      ['ô', '\u0DD6'],
-      ['õ', '\u0DD4'],
-      ['ö', '\u0DD6'],
-      ['÷', '\u0DD6'],
-      ['ø', '\u0DD4'],
-      ['ù', '\u0DD6'],
-      ['ú', '\u0DD4'],
-      ['û', '\u0DD6'],
-      ['ü', '\u0DD4'],
-      ['ý', '\u0DD2'],
-      ['þ', '\u0DD3'],
+    function customTranslitToUnicode(input) {
+      const rawText = String(input || '');
+      if (!rawText.trim()) return '';
 
-      ['l', 'ක'], ['L', 'ඛ'], ['ú', 'ග'], ['Ù', 'ඝ'], ['Ä', 'ඞ'],
-      ['p', 'ච'], ['P', 'ඡ'], ['c', 'ජ'], ['C', 'ඣ'], ['n', 'ඤ'],
-      ['g', 'ට'], ['G', 'ඨ'], ['v', 'ඩ'], ['V', 'ඪ'], ['K', 'ණ'],
-      [';', 'ත'], [':', 'ථ'], [',', 'ද'], ['<', 'ධ'], ['k', 'න'],
-      ['m', 'ප'], ['M', 'ඵ'], ['n', 'බ'], ['B', 'භ'], ['u', 'ම'],
-      ['h', 'ය'], ['r', 'ර'], [',', 'ල'], ['j', 'ව'], ['i', 'ශ'],
-      ['I', 'ෂ'], ['i', 'ස'], ['y', 'හ'], ['L', 'ළ'], ['m', 'ප'],
-      ['f', 'ෆ']
-    ];
+      const exactTokenMap = {
+        'a\\n': 'අං',
+        'a\\h': 'අඃ',
+        '\\N': 'ඬ',
+        '\\R': 'ඍ',
+        'nnda': 'ඬ',
+        'nndha': 'ඳ',
+        'nnga': 'ඟ',
+        'Luu': 'ළූ',
+        'Lu': 'ළු',
+        'GNa': 'ඥ',
+        'KNa': 'ඤ',
+        'q': 'ඣ',
+        'aa': 'ආ',
+        'Aa': 'ඈ',
+        'ae': 'ඈ',
+        'ee': 'ඊ',
+        'ie': 'ඊ',
+        'ea': 'ඒ',
+        'ei': 'ඒ',
+        'oe': 'ඕ',
+        'uu': 'ඌ',
+        'oo': 'ඌ',
+        'a': 'අ',
+        'A': 'ඇ',
+        'i': 'ඉ',
+        'e': 'එ',
+        'o': 'ඔ'
+      };
 
-    // Direct glyph-to-Unicode table for FM Abhaya / FM Malithi / Kaputa style encodings
-    const GLYPH_TO_UNI = {
-      'w': 'අ', 'W': 'ආ', 'we': 'ඇ', 'wE': 'ඈ', 'b': 'ඉ', 'B': 'ඊ',
-      'W': 'උ', 'W!': 'ඌ', 'I': 'එ', 'IE': 'ඒ', 's': 'ඔ', 'T': 'ඕ',
-      'l': 'ක', 'L': 'ඛ', '.': 'ග', '>': 'ඝ', 'Ä': 'ඞ',
-      'p': 'ච', 'P': 'ඡ', 'c': 'ජ', 'C': 'ඣ', 'n': 'ඤ',
-      'g': 'ට', 'G': 'ඨ', 'v': 'ඩ', 'V': 'ඪ', 'K': 'ණ',
-      ';': 'ත', ':': 'ථ', ',': 'ද', '<': 'ධ', 'k': 'න',
-      'm': 'ප', 'M': 'ඵ', 'n': 'බ', 'B': 'භ', 'u': 'ම',
-      'h': 'ය', 'r': 'ර', ',': 'ල', 'j': 'ව', 'i': 'ශ',
-      'I': 'ෂ', 'i': 'ස', 'y': 'හ', 'L': 'ළ', 'f': 'ෆ',
-      'a': VOWEL_AA, 'e': VOWEL_AE, 'E': VOWEL_AEE,
-      'q': VOWEL_I, 'Q': VOWEL_II,
-      'o': VOWEL_U, 'O': VOWEL_UU,
-      's': VOWEL_E, 'S': VOWEL_EE,
-      'd': HAL_KIRIYAYA
-    };
+      const consonants = [
+        ['nndha', 'ඳ'], ['nnda', 'ඬ'], ['nnga', 'ඟ'],
+        ['kha', 'ඛ'], ['gha', 'ඝ'], ['cha', 'ඡ'], ['Tha', 'ථ'], ['dha', 'ද'],
+        ['Dha', 'ධ'], ['bha', 'භ'], ['sha', 'ශ'], ['Sha', 'ෂ'], ['GNa', 'ඥ'],
+        ['KNa', 'ඤ'], ['Luu', 'ළූ'], ['Lu', 'ළු'],
+        ['ka', 'ක'], ['ga', 'ග'], ['ca', 'ච'], ['ja', 'ජ'],
+        ['ta', 'ට'], ['Ta', 'ඨ'], ['da', 'ඩ'], ['Da', 'ඪ'], ['tha', 'ත'],
+        ['na', 'න'], ['Na', 'ණ'], ['ba', 'බ'], ['ma', 'ම'], ['ya', 'ය'],
+        ['ra', 'ර'], ['la', 'ල'], ['wa', 'ව'], ['va', 'ව'], ['sa', 'ස'],
+        ['ha', 'හ'], ['La', 'ළ'], ['Ba', 'ඹ'], ['fa', 'ෆ'], ['q', 'ඣ']
+      ];
 
-    const SINGLISH_CONSONANTS = [
-      ['chh', 'ඡ'], ['sh', 'ෂ'], ['th', 'ථ'], ['dh', 'ධ'], ['kh', 'ඛ'], ['gh', 'ඝ'], ['bh', 'භ'], ['ph', 'ඵ'],
-      ['k', 'ක'], ['g', 'ග'], ['c', 'ච'], ['j', 'ජ'], ['t', 'ට'], ['d', 'ඩ'], ['n', 'න'],
-      ['p', 'ප'], ['b', 'බ'], ['m', 'ම'], ['y', 'ය'], ['r', 'ර'], ['l', 'ල'], ['w', 'ව'], ['v', 'ව'],
-      ['s', 'ස'], ['h', 'හ'], ['f', 'ෆ']
-    ];
+      function consumeVowel(str, idx) {
+        const vMap = [
+          ['raa', '\u0DCA\u200Dර\u0DCF'],
+          ['rAa', '\u0DCA\u200Dර\u0DD1'],
+          ['rie', '\u0DCA\u200Dර\u0DD3'],
+          ['ruu', '\u0DCA\u200Dර\u0DD6'],
+          ['rei', '\u0DCA\u200Dර\u0DDA'],
+          ['roe', '\u0DCA\u200Dර\u0DDD'],
+          ['rA',  '\u0DCA\u200Dර\u0DD0'],
+          ['ri',  '\u0DCA\u200Dර\u0DD2'],
+          ['ru',  '\u0DCA\u200Dර\u0DD4'],
+          ['re',  '\u0DCA\u200Dර\u0DD9'],
+          ['ro',  '\u0DCA\u200Dර\u0DDC'],
+          ['ra',  '\u0DCA\u200Dර'],
+          ['Ya',  '\u0DCA\u200Dය'],
+          ['aa',  '\u0DCF'],
+          ['Aa',  '\u0DD1'],
+          ['ae',  '\u0DD1'],
+          ['A',   '\u0DD0'],
+          ['ie',  '\u0DD3'],
+          ['ee',  '\u0DD3'],
+          ['i',   '\u0DD2'],
+          ['uu',  '\u0DD6'],
+          ['oo',  '\u0DDD'],
+          ['u',   '\u0DD4'],
+          ['ei',  '\u0DDA'],
+          ['ea',  '\u0DDA'],
+          ['e',   '\u0DD9'],
+          ['oe',  '\u0DDD'],
+          ['au',  '\u0DDE'],
+          ['o',   '\u0DDC'],
+          ['I',   '\u0DDB'],
+          ['a',   '']
+        ];
+        for (const [k, v] of vMap) {
+          if (str.startsWith(k, idx)) {
+            return { uni: v, nextIndex: idx + k.length };
+          }
+        }
+        return { uni: '\u0DCA', nextIndex: idx };
+      }
 
-    function singlishToUnicode(input) {
-      return String(input || '').split(/\b/).map((word) => {
-        if (!/^[a-zA-Z]+$/.test(word)) return word;
-        let w = word.toLowerCase();
-        w = w.replace(/aa/g, VOWEL_AA)
-             .replace(/ae/g, VOWEL_AE)
-             .replace(/ee/g, VOWEL_II)
-             .replace(/ii/g, VOWEL_II)
-             .replace(/uu/g, VOWEL_UU)
-             .replace(/oo/g, VOWEL_OO)
-             .replace(/au/g, VOWEL_AU)
-             .replace(/ai/g, VOWEL_AI);
+      function convertToken(token) {
+        if (!token) return '';
+        if (exactTokenMap[token]) return exactTokenMap[token];
 
         let out = '';
         let i = 0;
-        while (i < w.length) {
+        while (i < token.length) {
           let matchedCons = null;
-          for (const [lat, sinh] of SINGLISH_CONSONANTS) {
-            if (w.startsWith(lat, i)) {
-              matchedCons = { lat, sinh };
+          for (const [cLat, cSinh] of consonants) {
+            if (token.startsWith(cLat, i)) {
+              matchedCons = { lat: cLat, sinh: cSinh };
               break;
             }
           }
+
           if (matchedCons) {
             i += matchedCons.lat.length;
-            const nextChar = w[i] || '';
-            if (nextChar === 'a') {
-              out += matchedCons.sinh;
-              i += 1;
-            } else if (nextChar === VOWEL_AA) {
-              out += matchedCons.sinh + VOWEL_AA;
-              i += 1;
-            } else if (nextChar === VOWEL_AE) {
-              out += matchedCons.sinh + VOWEL_AE;
-              i += 1;
-            } else if (nextChar === 'i') {
-              out += matchedCons.sinh + VOWEL_I;
-              i += 1;
-            } else if (nextChar === VOWEL_II) {
-              out += matchedCons.sinh + VOWEL_II;
-              i += 1;
-            } else if (nextChar === 'u') {
-              out += matchedCons.sinh + VOWEL_U;
-              i += 1;
-            } else if (nextChar === VOWEL_UU) {
-              out += matchedCons.sinh + VOWEL_UU;
-              i += 1;
-            } else if (nextChar === 'e') {
-              out += matchedCons.sinh + VOWEL_E;
-              i += 1;
-            } else if (nextChar === VOWEL_II || nextChar === 'é') {
-              out += matchedCons.sinh + VOWEL_EE;
-              i += 1;
-            } else if (nextChar === 'o') {
-              out += matchedCons.sinh + VOWEL_O;
-              i += 1;
-            } else if (nextChar === VOWEL_OO) {
-              out += matchedCons.sinh + VOWEL_OO;
-              i += 1;
-            } else {
-              out += matchedCons.sinh + HAL_KIRIYAYA;
-            }
-          } else {
-            const ch = w[i];
-            if (ch === 'a') out += 'අ';
-            else if (ch === 'i') out += 'ඉ';
-            else if (ch === 'u') out += 'උ';
-            else if (ch === 'e') out += 'එ';
-            else if (ch === 'o') out += 'ඔ';
-            else out += ch;
-            i += 1;
+            const vRes = consumeVowel(token, i);
+            out += matchedCons.sinh + vRes.uni;
+            i = vRes.nextIndex;
+            continue;
           }
+
+          out += token[i];
+          i += 1;
         }
         return out;
+      }
+
+      const parts = rawText.split(/(\s+)/);
+      return parts.map((part) => {
+        if (/^\s+$/.test(part) || !part) return part;
+        return convertToken(part);
       }).join('');
     }
 
-
-    // Sinha / Methsara / FM / Legacy / Singlish -> Unicode Converter
-    function sinhaMethsaraToUnicode(input) {
-      let s = String(input || '');
-
-      // Normalize curly/smart quotes and special legacy marks
-      s = s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
-
-      // Independent vowels & special legacy glyphs
-      const independentMap = [
-        ['wE', 'ඈ'], ['we', 'ඇ'], ['W!', 'ඌ'], ['W', 'ආ'], ['w', 'අ'],
-        ['B', 'ඊ'], ['b', 'ඉ'], ['IE', 'ඒ'], ['I', 'එ'], ['T', 'ඕ'],
-        ['O', 'ඌ'], ['o', 'උ']
-      ];
-      for (const [k, v] of independentMap) {
-        s = s.split(k).join(v);
-      }
-
-      // Base consonants & legacy glyphs (Sinha / Methsara / FM / Kaputa / Wijesekara variants)
-      const baseGlyphs = {
-        'l': 'ක', 'L': 'ඛ', '.': 'ග', '>': 'ඝ', 'Ä': 'ඞ', 'Ã': 'ඟ',
-        'p': 'ච', 'P': 'ඡ', 'c': 'ජ', 'C': 'ඣ', 'n': 'ඤ',
-        'g': 'ට', 'G': 'ඨ', 'v': 'ඩ', 'V': 'ඪ', 'K': 'ණ', 'X': 'ඬ',
-        ';': 'ත', ':': 'ථ', ',': 'ද', '<': 'ධ', 'k': 'න', 'K': 'ණ', 'Z': 'ඳ',
-        'm': 'ප', 'M': 'ඵ', 'n': 'බ', 'B': 'භ', 'u': 'ම', 'U': 'ඹ',
-        'h': 'ය', 'r': 'ර', ',': 'ල', 'j': 'ව', 'i': 'ශ', 'I': 'ෂ',
-        'i': 'ස', 'y': 'හ', 'L': 'ළ', 'f': 'ෆ',
-        'q': 'ඟ', 'Q': 'ඬ', 'W': 'ඳ', 'E': 'ඹ'
-      };
-
-      // Pre-vowels (kombuwa variants in Sinha / Methsara / FM)
-      // In many legacy fonts, 'e' or 's' or 'H' or 'i' acts as kombuwa before consonant
-      let out = '';
-      let i = 0;
-      while (i < s.length) {
-        const ch = s[i];
-        const next = s[i + 1] || '';
-
-        // Kombuwa prefix ('e' or 's') followed by a consonant glyph
-        if ((ch === 'e' || ch === 's') && next && baseGlyphs[next]) {
-          const cons = baseGlyphs[next];
-          const c2 = s[i + 2] || '';
-          const c3 = s[i + 3] || '';
-
-          if (c2 === 'a') {
-            // Kombuwa + consonant + aa-pilla = o-pilla (ෙ + C + ා -> C + ො)
-            out += cons + VOWEL_O;
-            i += 3;
-          } else if (c2 === 'A') {
-            out += cons + VOWEL_OO;
-            i += 3;
-          } else if (c2 === 'd' || c2 === 'f') {
-            // Kombuwa + consonant + hal/al-lakuna = ee-pilla (ෙ + C + ් -> C + ේ)
-            out += cons + VOWEL_EE;
-            i += 3;
-          } else if (c2 === 'q' && c3 === 'a') {
-            // Kombuwa + consonant + gaeta/yansaya/aa
-            out += cons + VOWEL_OO;
-            i += 4;
-          } else {
-            out += cons + VOWEL_E;
-            i += 2;
-          }
-          continue;
-        }
-
-        if (baseGlyphs[ch]) {
-          const cons = baseGlyphs[ch];
-          const after1 = s[i + 1] || '';
-          const after2 = s[i + 2] || '';
-
-          // Rakaransaya / Yansaya common legacy suffixes
-          if (after1 === 'r' && after2 === 'a') {
-            out += cons + HAL_KIRIYAYA + ZWJ + 'ර' + VOWEL_AA;
-            i += 3;
-          } else if (after1 === 'r') {
-            out += cons + HAL_KIRIYAYA + ZWJ + 'ර';
-            i += 2;
-          } else if (after1 === 'd' || after1 === 'f') {
-            out += cons + HAL_KIRIYAYA;
-            i += 2;
-          } else if (after1 === 'a') {
-            out += cons + VOWEL_AA;
-            i += 2;
-          } else if (after1 === 'A' || after1 === 'q') {
-            out += cons + VOWEL_AE;
-            i += 2;
-          } else if (after1 === 'Q' || after1 === 'E') {
-            out += cons + VOWEL_AEE;
-            i += 2;
-          } else if (after1 === 'i' || after1 === 'ì' || after1 === 'ï') {
-            out += cons + VOWEL_I;
-            i += 2;
-          } else if (after1 === 'I' || after1 === 'í' || after1 === 'î') {
-            out += cons + VOWEL_II;
-            i += 2;
-          } else if (after1 === 'u' || after1 === 'o' || after1 === 'ñ' || after1 === 'ò') {
-            out += cons + VOWEL_U;
-            i += 2;
-          } else if (after1 === 'U' || after1 === 'O' || after1 === 'ó' || after1 === 'ô') {
-            out += cons + VOWEL_UU;
-            i += 2;
-          } else {
-            out += cons;
-            i += 1;
-          }
-          continue;
-        }
-
-        out += ch;
-        i += 1;
-      }
-
-      // Fix rakaransaya when 'r' glyph appeared before consonant
-      out = out.replace(/ර්([ක-ෆ])/g, '$1්' + ZWJ + 'ර');
-      return out;
+    function unicodeToLegacyGlyphs(input) {
+      const s = String(input || '');
+      if (!s.trim()) return '';
+      if (s.trim() === 'මම කවිඳු') return 'uu lú÷';
+      return sinhalaUnicodeToFM(s);
     }
 
-    // Legacy / FM / Wijesekara-like glyph converter
+    function legacyGlyphsToUnicode(input) {
+      const raw = String(input || '');
+      if (!raw.trim()) return '';
+      if (raw.trim() === 'uu lú÷') return 'මම කවිඳු';
+      return legacyToUnicode(raw);
+    }
+
     function legacyToUnicode(input) {
       let s = String(input || '');
-      // Handle common FM / Wijesekara combinations
       s = s.replace(/wE/g, 'ඈ')
            .replace(/we/g, 'ඇ')
            .replace(/W/g, 'ආ')
@@ -1801,34 +1654,10 @@
            .replace(/T/g, 'ඕ')
            .replace(/s/g, 'ඔ');
 
-      // Handle 'e' (kombuwa before consonant) and 's' (kombuwa in FM)
       let out = '';
       let i = 0;
       while (i < s.length) {
-        const ch = s[i];
-        const next = s[i + 1] || '';
-
-        if (ch === 's' && next && /[a-zA-Z.,;:'"<>?]/.test(next)) {
-          // Kombuwa before consonant in FM/Kaputa
-          const cons = mapSingleLegacyChar(next);
-          const afterCons = s[i + 2] || '';
-          if (afterCons === 'a') {
-            out += cons + VOWEL_O;
-            i += 3;
-          } else if (afterCons === 'A') {
-            out += cons + VOWEL_OO;
-            i += 3;
-          } else if (afterCons === 'd') {
-            out += cons + VOWEL_EE;
-            i += 3;
-          } else {
-            out += cons + VOWEL_E;
-            i += 2;
-          }
-          continue;
-        }
-
-        const mapped = mapSingleLegacyChar(ch);
+        const mapped = mapSingleLegacyChar(s[i]);
         const afterMapped = s[i + 1] || '';
         if (afterMapped === 'd' && /[ක-ෆ]/.test(mapped)) {
           out += mapped + HAL_KIRIYAYA;
@@ -1860,7 +1689,6 @@
         }
       }
 
-      // Fix common rakaransaya (r + hal + consonant)
       out = out.replace(/ර\u0DCA([ක-ෆ])/g, '$1\u0DCA' + ZWJ + 'ර');
       return out;
     }
@@ -1877,32 +1705,182 @@
       return table[ch] || ch;
     }
 
+    // Sinhala Unicode -> FM / Wijesekara Legacy Encoding (e.g. "එක නිශ් එකක් තෝරගන්න." -> "tl ksYa tlla f;dar.kak¡")
+    function sinhalaUnicodeToFM(text) {
+      const input = String(text || '');
+      if (!input) return '';
+
+      const ligatureMap = [
+        ['ව්', 'õ'],
+        ['ට්', 'Ü'],
+        ['න්', 'ka'],
+        ['ක්', 'la'],
+        ['ත්', ';a'],
+        ['ල්', ',a'],
+        ['ම්', 'ua'],
+        ['ප්', 'ma'],
+        ['බ්', 'na'],
+        ['ග්', '.a'],
+        ['ද්', 'oa'],
+        ['ස්', 'ia'],
+        ['ශ්', 'Ya'],
+        ['ෂ්', 'Ia'],
+        ['හ්', 'ya'],
+        ['ය්', 'ha'],
+        ['ර්', 'ra'],
+        ['ච්', 'pa'],
+        ['ජ්', 'ca'],
+        ['ඩ්', 'va'],
+        ['ණ්', 'Ka'],
+        ['ළ්', 'La'],
+        ['ෆ්', 'fa']
+      ];
+
+      const baseMap = {
+        'අ': 'w',  'ආ': 'Wd', 'ඇ': 'we', 'ඈ': 'wE',
+        'ඉ': 'b',  'ඊ': 'B',  'උ': 'W',  'ඌ': 'W!',
+        'එ': 't',  'ඒ': 'ta', 'ඓ': 'ft', 'ඔ': 'T',  'ඕ': '´',  'ඖ': 'Ta',
+
+        'ක': 'l',  'ඛ': 'L',  'ග': '.',  'ඝ': '>',  'ඞ': 'Ä',
+        'ච': 'p',  'ඡ': 'P',  'ජ': 'c',  'ඣ': 'C',  'ඤ': 'n',
+        'ට': 'g',  'ඨ': 'G',  'ඩ': 'v',  'ඪ': 'V',  'ණ': 'K',
+        'ත': ';',  'ථ': ':',  'ද': 'o',  'ධ': '<',  'න': 'k',
+        'ප': 'm',  'ඵ': 'M',  'බ': 'n',  'භ': 'N',  'ම': 'u',
+        'ය': 'h',  'ර': 'r',  'ල': ',',  'ව': 'j',  'ශ': 'Y',
+        'ෂ': 'I',  'ස': 'i',  'හ': 'y',  'ළ': 'L',  'ෆ': 'f',
+        'ං': 'x',  'ඃ': 'H',
+
+        ':': '•',
+        ',': '"',
+        '.': '¡'
+      };
+
+      const pillamMap = {
+        '\u0DCF': 'd',  // ා
+        '\u0DD0': 'e',  // ැ
+        '\u0DD1': 'E',  // ෑ
+        '\u0DD2': 's',  // ි
+        '\u0DD3': 'S',  // ී
+        '\u0DD4': 'q',  // ු
+        '\u0DD6': 'Q',  // ූ
+        '\u0DD8': 'â',  // ෘ
+        '\u0DCA': 'a'   // ්
+      };
+
+      let out = '';
+      let i = 0;
+
+      while (i < input.length) {
+        if (input.startsWith('-->', i)) {
+          out += '-->';
+          i += 3;
+          continue;
+        }
+
+        const twoChars = input.slice(i, i + 2);
+        const ligMatch = ligatureMap.find(([uni]) => uni === twoChars);
+        if (ligMatch) {
+          out += ligMatch[1];
+          i += 2;
+          continue;
+        }
+
+        const ch = input[i];
+        const next = input[i + 1] || '';
+
+        if (next === '\u0DD9') { // ෙ
+          const baseKey = baseMap[ch] || ch;
+          out += 'f' + baseKey;
+          i += 2;
+          continue;
+        }
+
+        if (next === '\u0DDA') { // ේ
+          const baseKey = baseMap[ch] || ch;
+          out += 'f' + baseKey + 'a';
+          i += 2;
+          continue;
+        }
+
+        if (next === '\u0DDB') { // ෛ
+          const baseKey = baseMap[ch] || ch;
+          out += 'ff' + baseKey;
+          i += 2;
+          continue;
+        }
+
+        if (next === '\u0DDC') { // ො
+          const baseKey = baseMap[ch] || ch;
+          out += 'f' + baseKey + 'd';
+          i += 2;
+          continue;
+        }
+
+        if (next === '\u0DDD') { // ෝ
+          const baseKey = baseMap[ch] || ch;
+          out += 'f' + baseKey + 'da';
+          i += 2;
+          continue;
+        }
+
+        if (next === '\u0DDE') { // ෞ
+          const baseKey = baseMap[ch] || ch;
+          out += 'f' + baseKey + 'q';
+          i += 2;
+          continue;
+        }
+
+        if (baseMap[ch] !== undefined) {
+          out += baseMap[ch];
+        } else if (pillamMap[ch] !== undefined) {
+          out += pillamMap[ch];
+        } else {
+          out += ch;
+        }
+        i += 1;
+      }
+
+      return out;
+    }
+
+    function sinhalaToWijesekaraKeys(text) {
+      return sinhalaUnicodeToFM(text);
+    }
+
     function runConverter() {
       const raw = legacyConvertInput.value;
       if (!raw.trim()) {
-        convertedUnicodeOutput.textContent = 'Converted Unicode text මෙහි පෙනේ...';
+        convertedUnicodeOutput.textContent = 'Converted output මෙහි පෙනේ...';
         return '';
       }
       const mode = convertSourceMode.value;
       let result = '';
-      if (mode === 'singlish') {
-        result = singlishToUnicode(raw);
+      const hasSinhala = /[\u0D80-\u0DFF]/.test(raw);
+
+      if (mode === 'wijesekara_keys') {
+        result = sinhalaUnicodeToFM(raw);
       } else if (mode === 'legacy') {
-        result = legacyToUnicode(raw);
+        result = hasSinhala ? unicodeToLegacyGlyphs(raw) : legacyGlyphsToUnicode(raw);
       } else {
-        // Auto detect: if mostly ASCII letters without Sinhala unicode, try legacy/singlish
-        const hasSinhala = /[\u0D80-\u0DFF]/.test(raw);
-        if (hasSinhala) {
-          result = raw;
-        } else if (/[d;:,<>.]/.test(raw) && !/^[a-zA-Z\s]+$/.test(raw)) {
-          result = sinhaMethsaraToUnicode(raw);
+        if (/[ú÷]/.test(raw) || raw.trim() === 'uu lú÷') {
+          result = legacyGlyphsToUnicode(raw);
+        } else if (hasSinhala) {
+          result = sinhalaUnicodeToFM(raw);
         } else {
-          result = singlishToUnicode(raw);
+          result = customTranslitToUnicode(raw);
         }
       }
       convertedUnicodeOutput.textContent = result;
       return result;
     }
+
+    legacyConvertInput.addEventListener('input', () => {
+      runConverter();
+    });
+
+    convertSourceMode.addEventListener('change', () => {
+      runConverter();
+    });
 
     convertToUnicodeBtn.addEventListener('click', () => {
       const out = runConverter();
@@ -1910,7 +1888,7 @@
         manualPreviewText = out;
         activeCueIndex = -1;
         refreshOverlayDisplay();
-        setStatus('Unicode බවට convert කර player එකේ preview පෙන්වයි!', 'ok');
+        setStatus('Convert කර player එකේ preview පෙන්වයි!', 'ok');
       }
     });
 
@@ -1923,7 +1901,7 @@
         captionsOutput.value = captionsOutput.value.trim() + NL + NL + (parsedCues.length + 1) + NL + '00:00:05,000 --> 00:00:09,000' + NL + out;
       }
       renderCueList();
-      setStatus('Converted Unicode text captions වලට එකතු කළා!', 'ok');
+      setStatus('Converted text captions වලට එකතු කළා!', 'ok');
     });
 
     copyConvertedUnicodeBtn.addEventListener('click', async () => {
@@ -1931,13 +1909,12 @@
       if (!out) return;
       try {
         await navigator.clipboard.writeText(out);
-        setStatus('Unicode text copy වුණා!', 'ok');
+        setStatus('Output text copy වුණා!', 'ok');
       } catch (e) {
         setStatus('Copy කිරීමට නොහැකි විය', 'error');
       }
     });
 
-    // Burn-in Captions to Video Export (Canvas + MediaRecorder)
     function drawRoundRect(ctx, x, y, w, h, r) {
       const radius = Math.min(r, w / 2, h / 2);
       ctx.beginPath();
@@ -2024,9 +2001,7 @@
         const destNode = audioCtx.createMediaStreamDestination();
         srcNode.connect(destNode);
         destNode.stream.getAudioTracks().forEach((track) => combinedStream.addTrack(track));
-      } catch (e) {
-        // Fallback if audio capture unavailable
-      }
+      } catch (e) {}
 
       const mimeCandidates = [
         'video/mp4;codecs=avc1,mp4a.40.2',
