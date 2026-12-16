@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sinhala Captions" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Sinhala AI Caption Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Sinhala:wght@500;600;700&family=Noto+Serif+Sinhala:wght@500;700&family=Gemunu+Libre:wght@600;700&family=Abhaya+Libre:wght@600;700&family=Baloo+Thammanna+2:wght@600;700&family=Anek+Sinhala:wght@500;700&family=Yaldevi:wght@600;700&family=Rasa:wght@600;700&display=swap" rel="stylesheet" />
+  <style id="customFontFaces"></style>
+  <style>
+    :root {
+      --fs-lg: 16px;
+      --fs-sm: 13px;
+
+      --bg-grad: linear-gradient(145deg, #c7e2ff 0%, #e3f0ff 50%, #cde4ff 100%);
+      --card: #ffffff;
+      --card-blue: #eef6ff;
+      --ink: #091e3a;
+      --blue-vivid: #0284c7;
+      --blue-deep: #0369a1;
+      --blue-stroke: #38bdf8;
+      --blue-border: #bae0fd;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
+      --shadow-card: 0 12px 30px rgba(2, 132, 199, 0.13);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      background: var(--bg-grad);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    header {
+      background: var(--card);
+      border: 2px solid var(--blue-stroke);
+      border-radius: 20px;
+      padding: 14px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      color: var(--ink);
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--blue-stroke);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-border);
+      color: var(--blue-deep);
+    }
+
+    .status-pill.error {
+      background: var(--danger-soft);
+      border-color: #fda4af;
+      color: var(--danger);
+    }
+
+    .status-pill.ok {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #15803d;
+    }
+
+    .api-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s var(--ease-spring), opacity 0.25s ease, margin-top 0.35s var(--ease-spring);
+    }
+
+    .api-drawer.open {
+      max-height: 140px;
+      opacity: 1;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--blue-border);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 2.5px solid var(--blue-vivid);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring);
+    }
+
+    .section-card:hover {
+      box-shadow: 0 16px 36px rgba(2, 132, 199, 0.22);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--blue-border);
+    }
+
+    .card-badge-title {
+      margin: 0;
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #7dd3fc;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hl-label {
+      display: inline-block;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--blue-deep);
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--card-blue);
+      color: var(--ink);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--blue-vivid);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 38px;
+      padding: 2px;
+      border-radius: 12px;
+      border: 1.5px solid var(--blue-border);
+      background: var(--card-blue);
+      cursor: pointer;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .grow {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    button {
+      position: relative;
+      overflow: hidden;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: var(--fs-sm);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s var(--ease-spring), filter 0.2s ease;
+    }
+
+    button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.45s var(--ease-spring);
+      pointer-events: none;
+    }
+
+    button:hover:not(:disabled)::after { left: 140%; }
+    button:hover:not(:disabled) { transform: translateY(-2px); }
+    button:active:not(:disabled) { transform: scale(0.96); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 15px rgba(2, 132, 199, 0.32);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669 0%, #0ea5e9 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 15px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-soft {
+      background: linear-gradient(135deg, #dbeeff 0%, #c7e5ff 100%);
+      color: var(--blue-deep);
+      border: 1.5px solid var(--blue-stroke);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid #fda4af;
+    }
+
+    .file-box {
+      background: var(--card-blue);
+      border: 1.5px dashed var(--blue-vivid);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .player-stage {
+      background: linear-gradient(160deg, #071526 0%, #0e2747 100%);
+      border-radius: 16px;
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border: 2px solid #1d4ed8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    video, audio {
+      width: 100%;
+      max-height: 280px;
+      border-radius: 10px;
+      background: #000;
+    }
+
+    .live-overlay {
+      position: absolute;
+      bottom: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      text-align: center;
+      line-height: 1.45;
+      padding: 6px 14px;
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 4;
+      word-wrap: break-word;
+    }
+
+    .audio-overlay-box {
+      margin-top: 10px;
+      width: 100%;
+      min-height: 70px;
+      border: 1.5px solid rgba(125, 211, 252, 0.3);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .empty-player {
+      color: #bae6fd;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      text-align: center;
+      padding: 26px 12px;
+    }
+
+    .knobs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .knobs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .knob-card {
+      background: #ffffff;
+      border: 1.5px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: ns-resize;
+      touch-action: none;
+      transition: border-color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .knob-card:hover {
+      border-color: var(--blue-vivid);
+      transform: translateY(-2px);
+    }
+
+    .knob-title {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--blue-deep);
+      text-align: center;
+    }
+
+    .knob-dial {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: conic-gradient(from 225deg, var(--blue-vivid) var(--deg, 135deg), #dbeafe var(--deg, 135deg) 270deg, transparent 270deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 6px rgba(2, 132, 199, 0.2);
+    }
+
+    .knob-cap {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff, #e0f2fe);
+      border: 2px solid var(--blue-vivid);
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.22);
+      position: relative;
+      transform: rotate(var(--rot, 0deg));
+      transition: transform 0.06s linear;
+    }
+
+    .knob-pointer {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 11px;
+      border-radius: 999px;
+      background: #0284c7;
+    }
+
+    .knob-val {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--ink);
+      background: #e0f2fe;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .align-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card-blue);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1.5px solid var(--blue-border);
+    }
+
+    .align-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--blue-deep);
+      font-size: var(--fs-sm);
+      box-shadow: none;
+    }
+
+    .align-btn::after { display: none; }
+    .align-btn:hover { transform: none; }
+
+    .align-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+    }
+
+    .custom-font-box {
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tab-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-vivid);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .tab-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      transition: transform 0.32s var(--ease-spring);
+      z-index: 0;
+    }
+
+    .tab-bar[data-active="editor"] .tab-indicator {
+      transform: translateX(100%);
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      color: var(--blue-deep);
+      padding: 7px 12px;
+      font-size: var(--fs-sm);
+      box-shadow: none;
+    }
+
+    .tab-btn::after { display: none; }
+    .tab-btn:hover { transform: none; }
+    .tab-btn.active { color: #ffffff; }
+
+    .tab-panel {
+      display: none;
+      animation: tabSlide 0.25s var(--ease-spring);
+    }
+
+    .tab-panel.active { display: block; }
+
+    @keyframes tabSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    textarea.captions-out {
+      min-height: 290px;
+      font-family: 'Noto Sans Sinhala', monospace;
+      font-size: var(--fs-sm);
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .cue-list {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .cue-item {
+      background: #ffffff;
+      border: 1.5px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .cue-item:hover {
+      border-color: var(--blue-vivid);
+      transform: translateX(3px);
+    }
+
+    .cue-item.active {
+      border-color: var(--blue-vivid);
+      background: #dbeeff;
+    }
+
+    .cue-meta {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--blue-vivid);
+      margin-bottom: 3px;
+      font-family: monospace;
+    }
+
+    .cue-text {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <img src="./icon-192.png" alt="Logo" class="brand-logo" />
+          <h1>Sinhala AI Caption Studio</h1>
+        </div>
+
+        <div class="header-actions">
+          <div class="status-pill" id="statusText">සූදානම් (Ready)</div>
+          <button type="button" class="btn-soft" id="installPwaBtn" style="display: none;">📲 Install App</button>
+          <button type="button" class="btn-soft" id="toggleApiBtn">🔑 API Key Settings</button>
+        </div>
+      </div>
+
+      <div class="api-drawer" id="apiDrawer">
+        <span class="hl-label">Gemini API Key (Saved Locally)</span>
+        <div class="row">
+          <input type="password" id="apiKeyInput" class="grow" placeholder="AIza..." />
+          <button type="button" class="btn-primary" id="saveKeyBtn">Save Key</button>
+          <button type="button" class="btn-danger" id="clearKeyBtn">Clear</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <div class="stack">
+        <!-- CARD 1 -->
+        <section class="section-card">
+          <div class="card-header">
+            <h2 class="card-badge-title">1. Media & AI Model</h2>
+          </div>
+
+          <div>
+            <span class="hl-label">Gemini Model (Online)</span>
+            <select id="modelSelect">
+              <option value="gemini-3-flash-preview" selected>gemini-3-flash-preview</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="hl-label">Audio / Video File</span>
+            <input type="file" id="mediaFileInput" accept="audio/*,video/*,.mp4,.mkv,.webm,.mov,.mp3,.wav,.m4a,.aac,.ogg" style="display: none;" />
+            <div class="row">
+              <button type="button" class="btn-soft" id="pickFileBtn">File තෝරන්න</button>
+              <button type="button" class="btn-primary" id="generateBtn">Online (Gemini)</button>
+            </div>
+            <div class="file-box" id="fileInfo" style="margin-top: 10px;">
+              තවම file එකක් තෝරාගෙන නැත.
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 2 -->
+        <section class="section-card">
+          <div class="card-header">
+            <h2 class="card-badge-title">2. Player & Subtitle Style</h2>
+          </div>
+
+          <div class="player-stage" id="playerStage">
+            <div class="empty-player" id="emptyPlayer">
+              Video හෝ Audio file එකක් තෝරාගත් පසු මෙහි play කර live captions බලන්න පුළුවන්.
+            </div>
+            <div class="video-wrap" id="videoContainer" style="display: none;">
+              <video id="videoPlayer" controls playsinline></video>
+              <div class="live-overlay" id="videoOverlay"></div>
+            </div>
+            <div id="audioContainer" style="display: none; width: 100%;">
+              <audio id="audioPlayer" controls></audio>
+              <div class="audio-overlay-box" id="audioOverlay"></div>
+            </div>
+          </div>
+
+          <div>
+            <span class="hl-label">Rotary Controls (Drag Up/Down or Scroll Wheel)</span>
+            <div class="knobs-grid">
+              <div class="knob-card" id="knobFontSize" data-min="14" data-max="52" data-step="1" data-value="24" data-unit="px">
+                <span class="knob-title">Font Size</span>
+                <div class="knob-dial"><div class="knob-cap"><span class="knob-pointer"></span></div></div>
+                <span class="knob-val">24px</span>
+              </div>
+
+              <div class="knob-card" id="knobStrokeSize" data-min="0" data-max="8" data-step="1" data-value="2" data-unit="px">
+                <span class="knob-title">Stroke Size</span>
+                <div class="knob-dial"><div class="knob-cap"><span class="knob-pointer"></span></div></div>
+                <span class="knob-val">2px</span>
+              </div>
+
+              <div class="knob-card" id="knobBgOpacity" data-min="0" data-max="100" data-step="5" data-value="65" data-unit="%">
+                <span class="knob-title">Highlight Opacity</span>
+                <div class="knob-dial"><div class="knob-cap"><span class="knob-pointer"></span></div></div>
+                <span class="knob-val">65%</span>
+              </div>
+
+              <div class="knob-card" id="knobPosY" data-min="5" data-max="85" data-step="2" data-value="18" data-unit="%">
+                <span class="knob-title">Vertical Pos</span>
+                <div class="knob-dial"><div class="knob-cap"><span class="knob-pointer"></span></div></div>
+                <span class="knob-val">18%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="grow" style="min-width: 95px;">
+              <span class="hl-label">Text Color</span>
+              <input type="color" id="textColorInput" value="#ffffff" />
+            </div>
+            <div class="grow" style="min-width: 95px;">
+              <span class="hl-label">Stroke Color</span>
+              <input type="color" id="strokeColorInput" value="#000000" />
+            </div>
+            <div class="grow" style="min-width: 95px;">
+              <span class="hl-label">Highlight Box</span>
+              <input type="color" id="bgColorInput" value="#0284c7" />
+            </div>
+            <div class="grow" style="min-width: 155px;">
+              <span class="hl-label">Text Position</span>
+              <div class="align-group" id="alignGroup">
+                <button type="button" class="align-btn" data-align="left">Left</button>
+                <button type="button" class="align-btn active" data-align="center">Center</button>
+                <button type="button" class="align-btn" data-align="right">Right</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="hl-label">Sinhala Font Style</span>
+            <select id="fontSelect">
+              <option value="'Noto Sans Sinhala', sans-serif">Noto Sans Sinhala</option>
+              <option value="'Noto Serif Sinhala', serif">Noto Serif Sinhala</option>
+              <option value="'Gemunu Libre', sans-serif">Gemunu Libre</option>
+              <option value="'Abhaya Libre', serif">Abhaya Libre</option>
+              <option value="'Baloo Thammanna 2', sans-serif">Baloo Thammanna 2</option>
+              <option value="'Anek Sinhala', sans-serif">Anek Sinhala</option>
+              <option value="'Yaldevi', sans-serif">Yaldevi</option>
+              <option value="'Rasa', serif">Rasa</option>
+              <option value="'Iskoola Pota', 'Noto Sans Sinhala', sans-serif">Iskoola Pota</option>
+              <option value="'Nirmala UI', 'Noto Sans Sinhala', sans-serif">Nirmala UI</option>
+            </select>
+          </div>
+
+          <div class="custom-font-box">
+            <span class="hl-label" style="margin-bottom: 0;">+ Add Custom Font Style (Name or .ttf/.otf/.woff2 File)</span>
+            <div class="row">
+              <input type="text" id="customFontNameInput" class="grow" placeholder="Style නම (උදා: My Style)" />
+              <input type="text" id="customFontFamilyInput" class="grow" placeholder="Font Family (උදා: Iskoola Pota)" />
+            </div>
+            <div class="row">
+              <input type="file" id="customFontFileInput" accept=".ttf,.otf,.woff,.woff2" class="grow" />
+              <button type="button" class="btn-soft" id="addCustomFontBtn">Add Font</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- CARD 3 -->
+      <section class="section-card">
+        <div class="card-header">
+          <h2 class="card-badge-title">3. Timestamps & Export</h2>
+        </div>
+
+        <div class="tab-bar" id="captionTabBar" data-active="cues" role="tablist">
+          <span class="tab-indicator"></span>
+          <button type="button" class="tab-btn active" id="tabCuesBtn" role="tab">Timestamps List</button>
+          <button type="button" class="tab-btn" id="tabEditorBtn" role="tab">SRT Editor</button>
+        </div>
+
+        <div class="tab-panel active" id="panelCues">
+          <span class="hl-label">Click a line to preview on player</span>
+          <div class="cue-list" id="cueList">
+            <div>Captions generate කළ පසු lines මෙහි දිස්වේ.</div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panelEditor">
+          <span class="hl-label">Editable SRT Captions</span>
+          <textarea class="captions-out" id="captionsOutput" placeholder="1
+00:00:01,000 --> 00:00:04,500
+ආයුබෝවන්!"></textarea>
+        </div>
+
+        <div class="row">
+          <button type="button" class="btn-success" id="exportSrtBtn">Export .SRT</button>
+          <button type="button" class="btn-primary" id="exportVttBtn">Export .VTT</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const API_KEY_STORAGE = 'sinhala_caption_studio_gemini_key';
+    const VIDEO_EXTS = ['.mp4', '.mkv', '.webm', '.mov'];
+    const GEMINI_BASE = 'https://generativelanguage.googleapis.com';
+
+    let selectedFile = null;
+    let selectedObjectUrl = null;
+    let parsedCues = [];
+    let activeCueIndex = -1;
+    let manualPreviewText = '';
+    let customFontCounter = 0;
+    let textAlign = 'center';
+    let deferredInstallPrompt = null;
+
+    const knobValues = {
+      fontSize: 24,
+      strokeSize: 2,
+      bgOpacity: 65,
+      posY: 18
+    };
+
+    const statusText = document.getElementById('statusText');
+    const installPwaBtn = document.getElementById('installPwaBtn');
+    const toggleApiBtn = document.getElementById('toggleApiBtn');
+    const apiDrawer = document.getElementById('apiDrawer');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const saveKeyBtn = document.getElementById('saveKeyBtn');
+    const clearKeyBtn = document.getElementById('clearKeyBtn');
+    const modelSelect = document.getElementById('modelSelect');
+    const mediaFileInput = document.getElementById('mediaFileInput');
+    const pickFileBtn = document.getElementById('pickFileBtn');
+    const generateBtn = document.getElementById('generateBtn');
+    const fileInfo = document.getElementById('fileInfo');
+
+    const captionTabBar = document.getElementById('captionTabBar');
+    const tabCuesBtn = document.getElementById('tabCuesBtn');
+    const tabEditorBtn = document.getElementById('tabEditorBtn');
+    const panelCues = document.getElementById('panelCues');
+    const panelEditor = document.getElementById('panelEditor');
+
+    const emptyPlayer = document.getElementById('emptyPlayer');
+    const videoContainer = document.getElementById('videoContainer');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const videoOverlay = document.getElementById('videoOverlay');
+    const audioContainer = document.getElementById('audioContainer');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const audioOverlay = document.getElementById('audioOverlay');
+
+    const textColorInput = document.getElementById('textColorInput');
+    const strokeColorInput = document.getElementById('strokeColorInput');
+    const bgColorInput = document.getElementById('bgColorInput');
+    const alignGroup = document.getElementById('alignGroup');
+
+    const fontSelect = document.getElementById('fontSelect');
+    const customFontFaces = document.getElementById('customFontFaces');
+    const customFontNameInput = document.getElementById('customFontNameInput');
+    const customFontFamilyInput = document.getElementById('customFontFamilyInput');
+    const customFontFileInput = document.getElementById('customFontFileInput');
+    const addCustomFontBtn = document.getElementById('addCustomFontBtn');
+
+    const cueList = document.getElementById('cueList');
+    const captionsOutput = document.getElementById('captionsOutput');
+    const exportSrtBtn = document.getElementById('exportSrtBtn');
+    const exportVttBtn = document.getElementById('exportVttBtn');
+
+    function setStatus(msg, type = '') {
+      statusText.textContent = msg;
+      statusText.className = 'status-pill ' + type;
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installPwaBtn.style.display = 'inline-block';
+    });
+
+    installPwaBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installPwaBtn.style.display = 'none';
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    toggleApiBtn.addEventListener('click', () => {
+      apiDrawer.classList.toggle('open');
+    });
+
+    function setupRotaryKnob(el, key) {
+      const min = Number(el.dataset.min);
+      const max = Number(el.dataset.max);
+      const step = Number(el.dataset.step) || 1;
+      const unit = el.dataset.unit || '';
+      const dial = el.querySelector('.knob-dial');
+      const cap = el.querySelector('.knob-cap');
+      const valLabel = el.querySelector('.knob-val');
+
+      function updateVisual(val) {
+        const clamped = Math.min(max, Math.max(min, val));
+        knobValues[key] = clamped;
+        const pct = (clamped - min) / (max - min);
+        const deg = Math.round(pct * 270);
+        const rot = Math.round(pct * 270 - 135);
+        dial.style.setProperty('--deg', deg + 'deg');
+        cap.style.setProperty('--rot', rot + 'deg');
+        valLabel.textContent = clamped + unit;
+        refreshOverlayDisplay();
+      }
+
+      updateVisual(Number(el.dataset.value));
+
+      let startY = 0;
+      let startVal = knobValues[key];
+
+      function onPointerMove(e) {
+        const deltaY = startY - e.clientY;
+        const range = max - min;
+        const raw = startVal + (deltaY / 110) * range;
+        const snapped = Math.round(raw / step) * step;
+        updateVisual(snapped);
+      }
+
+      function onPointerUp() {
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+      }
+
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        startY = e.clientY;
+        startVal = knobValues[key];
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+      });
+
+      el.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const dir = e.deltaY < 0 ? 1 : -1;
+        updateVisual(knobValues[key] + dir * step);
+      }, { passive: false });
+    }
+
+    setupRotaryKnob(document.getElementById('knobFontSize'), 'fontSize');
+    setupRotaryKnob(document.getElementById('knobStrokeSize'), 'strokeSize');
+    setupRotaryKnob(document.getElementById('knobBgOpacity'), 'bgOpacity');
+    setupRotaryKnob(document.getElementById('knobPosY'), 'posY');
+
+    alignGroup.querySelectorAll('.align-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        alignGroup.querySelectorAll('.align-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        textAlign = btn.dataset.align;
+        refreshOverlayDisplay();
+      });
+    });
+
+    function switchTab(tabName) {
+      const isEditor = tabName === 'editor';
+      captionTabBar.setAttribute('data-active', isEditor ? 'editor' : 'cues');
+      tabCuesBtn.classList.toggle('active', !isEditor);
+      tabEditorBtn.classList.toggle('active', isEditor);
+      panelCues.classList.toggle('active', !isEditor);
+      panelEditor.classList.toggle('active', isEditor);
+    }
+
+    tabCuesBtn.addEventListener('click', () => switchTab('cues'));
+    tabEditorBtn.addEventListener('click', () => switchTab('editor'));
+
+    function appendFontOption(label, cssFontFamily) {
+      const option = document.createElement('option');
+      option.value = cssFontFamily;
+      option.textContent = label;
+      fontSelect.appendChild(option);
+      fontSelect.value = cssFontFamily;
+      refreshOverlayDisplay();
+    }
+
+    addCustomFontBtn.addEventListener('click', () => {
+      const file = customFontFileInput.files?.[0];
+      const typedFamily = customFontFamilyInput.value.trim();
+      const labelInput = customFontNameInput.value.trim();
+
+      if (file) {
+        customFontCounter += 1;
+        const generatedFamily = `CustomSinhalaFont_${customFontCounter}`;
+        const blobUrl = URL.createObjectURL(file);
+        customFontFaces.textContent += `
+@font-face { font-family: '${generatedFamily}'; src: url('${blobUrl}'); font-display: swap; }`;
+
+        const displayLabel = labelInput || file.name.replace(/\.[^.]+$/, '');
+        const cssValue = `'${generatedFamily}', 'Noto Sans Sinhala', sans-serif`;
+        appendFontOption(`${displayLabel} (File)`, cssValue);
+
+        customFontNameInput.value = '';
+        customFontFileInput.value = '';
+        setStatus(`"${displayLabel}" font එකතු කරන ලදී!`, 'ok');
+        return;
+      }
+
+      if (!typedFamily) {
+        setStatus('Font Family නමක් හෝ font file එකක් තෝරන්න', 'error');
+        return;
+      }
+
+      const cleanFamily = typedFamily.replace(/^['"]|['"]$/g, '');
+      const displayLabel = labelInput || cleanFamily;
+      const cssValue = `'${cleanFamily}', 'Noto Sans Sinhala', sans-serif`;
+      appendFontOption(`${displayLabel} (Custom)`, cssValue);
+
+      customFontNameInput.value = '';
+      customFontFamilyInput.value = '';
+      setStatus(`"${displayLabel}" font එකතු කරන ලදී!`, 'ok');
+    });
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16) || 0;
+      const g = parseInt(clean.substring(2, 4), 16) || 0;
+      const b = parseInt(clean.substring(4, 6), 16) || 0;
+      return `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
+    }
+
+    function applyStyleToEl(el, text, isVideoOverlay) {
+      const size = knobValues.fontSize;
+      const stroke = knobValues.strokeSize;
+      const opacity = knobValues.bgOpacity / 100;
+      const strokeColor = strokeColorInput.value;
+      const bgColor = bgColorInput.value;
+
+      el.style.fontFamily = fontSelect.value;
+      el.style.fontSize = size + 'px';
+      el.style.color = textColorInput.value;
+      el.style.textAlign = textAlign;
+
+      if (isVideoOverlay) {
+        el.style.bottom = knobValues.posY + '%';
+      } else {
+        el.style.justifyContent = textAlign === 'left' ? 'flex-start' : textAlign === 'right' ? 'flex-end' : 'center';
+      }
+
+      if (!text) {
+        el.style.backgroundColor = 'transparent';
+        el.style.textShadow = 'none';
+        el.style.webkitTextStroke = '0px transparent';
+        el.innerHTML = '';
+        return;
+      }
+
+      el.style.backgroundColor = hexToRgba(bgColor, opacity);
+
+      if (stroke > 0) {
+        el.style.webkitTextStroke = `${Math.min(stroke, 3)}px ${strokeColor}`;
+        el.style.paintOrder = 'stroke fill';
+        el.style.textShadow = `
+          -${stroke}px -${stroke}px 0 ${strokeColor},
+           ${stroke}px -${stroke}px 0 ${strokeColor},
+          -${stroke}px  ${stroke}px 0 ${strokeColor},
+           ${stroke}px  ${stroke}px 0 ${strokeColor},
+           0px 2px ${stroke * 2}px rgba(0,0,0,0.85)
+        `;
+      } else {
+        el.style.webkitTextStroke = '0px transparent';
+        el.style.textShadow = 'none';
+      }
+
+      el.innerHTML = text.replace(/
+/g, '<br>');
+    }
+
+    function refreshOverlayDisplay() {
+      let displayText = '';
+      if (activeCueIndex >= 0 && parsedCues[activeCueIndex]) {
+        displayText = parsedCues[activeCueIndex].text;
+      } else if (manualPreviewText) {
+        displayText = manualPreviewText;
+      }
+
+      applyStyleToEl(videoOverlay, displayText, true);
+      applyStyleToEl(audioOverlay, displayText, false);
+    }
+
+    function getActivePlayer() {
+      if (!selectedFile) return null;
+      const lower = selectedFile.name.toLowerCase();
+      const isVideo = VIDEO_EXTS.some((ext) => lower.endsWith(ext)) || (selectedFile.type || '').startsWith('video/');
+      return isVideo ? videoPlayer : audioPlayer;
+    }
+
+    function loadMediaIntoPlayer(fileObj) {
+      const lower = fileObj.name.toLowerCase();
+      const isVideo = VIDEO_EXTS.some((ext) => lower.endsWith(ext)) || (fileObj.type || '').startsWith('video/');
+
+      if (selectedObjectUrl) {
+        URL.revokeObjectURL(selectedObjectUrl);
+      }
+      selectedObjectUrl = URL.createObjectURL(fileObj);
+
+      emptyPlayer.style.display = 'none';
+      videoPlayer.pause();
+      audioPlayer.pause();
+
+      if (isVideo) {
+        audioContainer.style.display = 'none';
+        videoContainer.style.display = 'flex';
+        videoPlayer.src = selectedObjectUrl;
+      } else {
+        videoContainer.style.display = 'none';
+        audioContainer.style.display = 'block';
+        audioPlayer.src = selectedObjectUrl;
+      }
+    }
+
+    function parseTimeToSeconds(tc) {
+      const match = tc.trim().match(/(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/);
+      if (!match) return null;
+      const h = parseInt(match[1], 10);
+      const m = parseInt(match[2], 10);
+      const s = parseInt(match[3], 10);
+      const ms = parseInt(match[4], 10);
+      return h * 3600 + m * 60 + s + ms / 1000;
+    }
+
+    function parseSrtBlocks(srtText) {
+      const normalized = (srtText || '').replace(/
+/g, '
+').trim();
+      if (!normalized) return [];
+
+      const blocks = normalized.split(/
+\s*
+/);
+      const cues = [];
+
+      for (const block of blocks) {
+        const lines = block.split('
+').map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 2) continue;
+
+        const timeLineIndex = lines.findIndex((l) => l.includes('-->'));
+        if (timeLineIndex === -1) continue;
+
+        const parts = lines[timeLineIndex].split('-->');
+        const startSec = parseTimeToSeconds(parts[0] || '');
+        const endSec = parseTimeToSeconds(parts[1] || '');
+        const indexLine = timeLineIndex > 0 ? lines[timeLineIndex - 1] : String(cues.length + 1);
+        const text = lines.slice(timeLineIndex + 1).join('
+');
+
+        if (text) {
+          cues.push({
+            index: indexLine,
+            timecode: lines[timeLineIndex].trim(),
+            startSec,
+            endSec,
+            text
+          });
+        }
+      }
+
+      return cues;
+    }
+
+    function syncCueWithTime(currentTime) {
+      if (!parsedCues.length) return;
+      const foundIndex = parsedCues.findIndex(
+        (c) => c.startSec !== null && c.endSec !== null && currentTime >= c.startSec && currentTime <= c.endSec
+      );
+
+      if (foundIndex !== -1 && foundIndex !== activeCueIndex) {
+        activeCueIndex = foundIndex;
+        manualPreviewText = '';
+        refreshOverlayDisplay();
+        renderCueList();
+      } else if (foundIndex === -1 && activeCueIndex !== -1 && !manualPreviewText) {
+        activeCueIndex = -1;
+        refreshOverlayDisplay();
+        renderCueList();
+      }
+    }
+
+    function renderCueList() {
+      parsedCues = parseSrtBlocks(captionsOutput.value);
+      cueList.innerHTML = '';
+
+      if (parsedCues.length === 0) {
+        activeCueIndex = -1;
+        cueList.innerHTML = '<div>Captions generate කළ පසු lines මෙහි දිස්වේ.</div>';
+        refreshOverlayDisplay();
+        return;
+      }
+
+      parsedCues.forEach((cue, idx) => {
+        const item = document.createElement('div');
+        item.className = 'cue-item' + (idx === activeCueIndex ? ' active' : '');
+        item.innerHTML = `
+          <div class="cue-meta">#${cue.index} • ${cue.timecode}</div>
+          <div class="cue-text">${cue.text.replace(/
+/g, '<br>')}</div>
+        `;
+        item.addEventListener('click', () => {
+          activeCueIndex = idx;
+          manualPreviewText = cue.text;
+          const player = getActivePlayer();
+          if (player && cue.startSec !== null) {
+            player.currentTime = Math.max(0, cue.startSec + 0.05);
+          }
+          refreshOverlayDisplay();
+          renderCueList();
+        });
+        cueList.appendChild(item);
+      });
+    }
+
+    function initSavedApiKey() {
+      const savedKey = localStorage.getItem(API_KEY_STORAGE) || '';
+      if (savedKey) {
+        apiKeyInput.value = savedKey;
+        setStatus('API Key සූදානම් (Saved)', 'ok');
+      } else {
+        apiDrawer.classList.add('open');
+      }
+    }
+    initSavedApiKey();
+
+    saveKeyBtn.addEventListener('click', () => {
+      const key = apiKeyInput.value.trim();
+      if (!key) {
+        setStatus('Save කරන්න API Key එකක් ඇතුළත් කරන්න', 'error');
+        return;
+      }
+      localStorage.setItem(API_KEY_STORAGE, key);
+      apiDrawer.classList.remove('open');
+      setStatus('API Key සාර්ථකව save වුණා!', 'ok');
+    });
+
+    clearKeyBtn.addEventListener('click', () => {
+      apiKeyInput.value = '';
+      localStorage.removeItem(API_KEY_STORAGE);
+      setStatus('Saved API Key ඉවත් කරන ලදී', '');
+    });
+
+    [fontSelect, textColorInput, strokeColorInput, bgColorInput].forEach((el) => {
+      el.addEventListener('input', refreshOverlayDisplay);
+      el.addEventListener('change', refreshOverlayDisplay);
+    });
+
+    [videoPlayer, audioPlayer].forEach((p) => {
+      p.addEventListener('timeupdate', () => {
+        manualPreviewText = '';
+        syncCueWithTime(p.currentTime);
+      });
+    });
+
+    captionsOutput.addEventListener('input', renderCueList);
+    refreshOverlayDisplay();
+
+    pickFileBtn.addEventListener('click', () => {
+      mediaFileInput.click();
+    });
+
+    mediaFileInput.addEventListener('change', () => {
+      const picked = mediaFileInput.files?.[0];
+      if (!picked) return;
+      selectedFile = picked;
+      fileInfo.textContent = `${picked.name} (${(picked.size / (1024 * 1024)).toFixed(2)} MB)`;
+      loadMediaIntoPlayer(picked);
+      setStatus('File තෝරාගන්නා ලදී', 'ok');
+    });
+
+    function inferMimeType(file) {
+      if (file.type) return file.type;
+      const lower = file.name.toLowerCase();
+      if (lower.endsWith('.mp4')) return 'video/mp4';
+      if (lower.endsWith('.mov')) return 'video/quicktime';
+      if (lower.endsWith('.webm')) return 'video/webm';
+      if (lower.endsWith('.mkv')) return 'video/x-matroska';
+      if (lower.endsWith('.mp3')) return 'audio/mpeg';
+      if (lower.endsWith('.wav')) return 'audio/wav';
+      if (lower.endsWith('.m4a')) return 'audio/mp4';
+      if (lower.endsWith('.aac')) return 'audio/aac';
+      if (lower.endsWith('.ogg')) return 'audio/ogg';
+      return 'application/octet-stream';
+    }
+
+    async function uploadFileToGemini(file, mimeType, apiKey) {
+      setStatus('Gemini වෙත file upload කරමින්...', '');
+      const startRes = await fetch(`${GEMINI_BASE}/upload/v1beta/files?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: {
+          'X-Goog-Upload-Protocol': 'resumable',
+          'X-Goog-Upload-Command': 'start',
+          'X-Goog-Upload-Header-Content-Length': String(file.size),
+          'X-Goog-Upload-Header-Content-Type': mimeType,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ file: { display_name: file.name } })
+      });
+
+      if (!startRes.ok) {
+        const errText = await startRes.text();
+        throw new Error(`Upload start failed (${startRes.status}): ${errText}`);
+      }
+
+      const uploadUrl = startRes.headers.get('x-goog-upload-url');
+      if (!uploadUrl) {
+        throw new Error('Upload URL ලැබුණේ නැත.');
+      }
+
+      const uploadRes = await fetch(uploadUrl, {
+        method: 'POST',
+        headers: {
+          'X-Goog-Upload-Offset': '0',
+          'X-Goog-Upload-Command': 'upload, finalize',
+          'Content-Type': mimeType
+        },
+        body: file
+      });
+
+      if (!uploadRes.ok) {
+        const errText = await uploadRes.text();
+        throw new Error(`Upload failed (${uploadRes.status}): ${errText}`);
+      }
+
+      const uploadJson = await uploadRes.json();
+      let fileInfoObj = uploadJson.file;
+
+      while (fileInfoObj?.state === 'PROCESSING') {
+        setStatus('Media file එක Gemini මගින් සකසමින්...', '');
+        await new Promise((r) => setTimeout(r, 2000));
+        const pollRes = await fetch(`${GEMINI_BASE}/v1beta/${fileInfoObj.name}?key=${encodeURIComponent(apiKey)}`);
+        if (!pollRes.ok) {
+          throw new Error(`File status check failed (${pollRes.status})`);
+        }
+        fileInfoObj = await pollRes.json();
+      }
+
+      if (fileInfoObj?.state === 'FAILED') {
+        throw new Error('Gemini media processing අසාර්ථක වුණා.');
+      }
+
+      return fileInfoObj;
+    }
+
+    async function generateSinhalaSrtFromGemini({ apiKey, model, file }) {
+      const mimeType = inferMimeType(file);
+      const uploaded = await uploadFileToGemini(file, mimeType, apiKey);
+
+      setStatus('Sinhala SRT captions සාදමින්...', '');
+      const prompt = [
+        'Transcribe the spoken Sinhala audio from this media into accurate subtitles in standard SRT format.',
+        'Use Sinhala script (සිංහල අක්ෂර) accurately.',
+        'Format strictly as numbered SRT blocks with HH:MM:SS,mmm --> HH:MM:SS,mmm timestamps.',
+        'Do not include markdown code fences (```) or extra commentary outside the SRT blocks.'
+      ].join(' ');
+
+      const res = await fetch(`${GEMINI_BASE}/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                {
+                  file_data: {
+                    file_uri: uploaded.uri,
+                    mime_type: uploaded.mimeType || mimeType
+                  }
+                },
+                { text: prompt }
+              ]
+            }
+          ]
+        })
+      });
+
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Gemini API error (${res.status}): ${errText}`);
+      }
+
+      const data = await res.json();
+      const rawText = (data.candidates || [])
+        .flatMap((c) => c.content?.parts || [])
+        .map((p) => p.text || '')
+        .join('')
+        .trim();
+
+      return rawText.replace(/^```(?:srt)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    }
+
+    generateBtn.addEventListener('click', async () => {
+      const apiKey = apiKeyInput.value.trim();
+      if (!apiKey) {
+        apiDrawer.classList.add('open');
+        setStatus('කරුණාකර Gemini API Key එක ඇතුළත් කරන්න', 'error');
+        return;
+      }
+      if (!selectedFile) {
+        setStatus('කරුණාකර audio හෝ video file එකක් තෝරන්න', 'error');
+        return;
+      }
+
+      generateBtn.disabled = true;
+      setStatus('ආරම්භ කරමින්...', '');
+
+      try {
+        const srtText = await generateSinhalaSrtFromGemini({
+          apiKey,
+          model: modelSelect.value,
+          file: selectedFile
+        });
+
+        captionsOutput.value = srtText;
+        renderCueList();
+        switchTab('cues');
+        setStatus('Sinhala captions සාර්ථකව ලැබුණා!', 'ok');
+      } catch (err) {
+        setStatus('දෝෂයක්: ' + err.message, 'error');
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    exportSrtBtn.addEventListener('click', () => {
+      const content = captionsOutput.value.trim();
+      if (!content) {
+        setStatus('Export කරන්න captions නැහැ', 'error');
+        return;
+      }
+      downloadTextFile('captions.srt', content, 'text/plain;charset=utf-8');
+      setStatus('SRT file එක download වුණා!', 'ok');
+    });
+
+    exportVttBtn.addEventListener('click', () => {
+      const raw = captionsOutput.value.trim();
+      if (!raw) {
+        setStatus('Export කරන්න captions නැහැ', 'error');
+        return;
+      }
+      const vttContent = 'WEBVTT
+
+' + raw.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
+      downloadTextFile('captions.vtt', vttContent, 'text/vtt;charset=utf-8');
+      setStatus('VTT file එක download වුණා!', 'ok');
+    });
+  </script>
+</body>
+</html>
